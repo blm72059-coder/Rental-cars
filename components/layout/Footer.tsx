@@ -26,7 +26,7 @@ export function Footer({ lang, t, code, waText }: { lang: Locale; t: Dict; code:
     <footer className="on-dark mt-24 bg-atlantic-dark text-white [&_a]:text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3 md:px-6">
         <div>
-          <div className="inline-block rounded-xl bg-sand px-3 py-2 [&_a]:!text-ink"><Logo lang={lang} /></div>
+          <div className="inline-block rounded-xl bg-sand px-4 py-3"><Logo lang={lang} full /></div>
           <p className="mt-4 max-w-xs text-white/90">{t.footer.tagline}</p>
           {social.length > 0 && (
             <>

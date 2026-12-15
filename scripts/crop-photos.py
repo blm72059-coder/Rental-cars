@@ -6,7 +6,7 @@ Edit JOBS below. For each photo:
   source, output, ratio (width/height), centre_x, centre_y, mirror
   - centre_x / centre_y: where the subject is (0.0 = left/top, 1.0 = right/bottom)
   - mirror: True to flip a photo that was saved back to front (text reads backwards)
-Car photos use 16:10. Landing page photos use 4:3.
+Car photos use 16:10. Page photos use 4:3. Pack photos use 3:2.
 Photos are never enlarged. Next.js then serves them as AVIF/WebP at the right size.
 """
 from PIL import Image, ImageOps
@@ -14,6 +14,7 @@ from PIL import Image, ImageOps
 MAX_W = 1600
 CAR = 16 / 10
 PAGE = 4 / 3
+PACK = 3 / 2
 JOBS = [
     # Cars
     ("photos-originals/cars/logan-diesel-manual.jpg", "public/cars/dacia-logan-diesel-manual.jpg", CAR, 0.50, 0.55, False),
@@ -23,6 +24,15 @@ JOBS = [
     ("photos-originals/cars/clio-5.jpg", "public/cars/renault-clio-5.jpg", CAR, 0.50, 0.50, False),
     # Landing pages
     ("photos-originals/photos/taghazout-road-car.jpg", "public/photos/taghazout-road-car.jpg", PAGE, 0.50, 0.55, False),
+    ("photos-originals/photos/airport-hero.jpg", "public/photos/airport-hero.jpg", PAGE, 0.50, 0.55, False),
+    ("photos-originals/photos/automatic-hero.jpg", "public/photos/automatic-hero.jpg", PAGE, 0.50, 0.55, False),
+    ("photos-originals/photos/no-deposit-hero.jpg", "public/photos/no-deposit-hero.jpg", PAGE, 0.50, 0.50, False),
+    ("photos-originals/photos/taghazout-sandero.jpg", "public/photos/taghazout-sandero.jpg", PAGE, 0.50, 0.55, False),
+    ("photos-originals/photos/taghazout-coast-road.jpg", "public/photos/taghazout-coast-road.jpg", PAGE, 0.62, 0.50, False),
+    # Packs
+    ("photos-originals/photos/taghazout-sandero.jpg", "public/photos/pack-surf.jpg", PACK, 0.50, 0.55, False),
+    ("photos-originals/photos/family-pack.jpg", "public/photos/pack-family.jpg", PACK, 0.55, 0.50, False),
+    ("photos-originals/photos/roadtrip-pack.jpg", "public/photos/pack-roadtrip.jpg", PACK, 0.52, 0.60, False),
 ]
 
 for src, out, ratio, cx, cy, mirror in JOBS:

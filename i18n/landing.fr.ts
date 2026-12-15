@@ -9,7 +9,7 @@ const landing: typeof landingEn = {
     eyebrow: "Aéroport Agadir Al Massira · AGA",
     h1: "Location de voiture à l'aéroport d'Agadir. Accueil à l'arrivée.",
     lead: "Pas de comptoir, pas de file d'attente. Après la douane, retrouvez-nous avec votre nom sur une pancarte, et partez.",
-    heroPhoto: "Un membre de notre équipe avec une pancarte au nom du client dans le hall des arrivées de l'aéroport d'Agadir",
+    heroPhoto: "Dacia Logan blanche aux couleurs de HAYFA CARS, garée devant l'aéroport Agadir Al Massira",
     highlights: [
       { title: "Accueil à l'arrivée", text: "Nous attendons dans le hall des arrivées, juste après la douane." },
       { title: "Votre numéro de vol", text: "Indiquez-le dans votre demande pour que nous suivions votre heure d'atterrissage." },
@@ -92,7 +92,7 @@ const landing: typeof landingEn = {
           "Vous voyagez avec des planches ? Dites-nous combien sur WhatsApp avant de réserver, et nous vous disons ce qui est possible.",
         ],
         list: ["Dacia Sandero Stepway, diesel, manuelle", "Livraison gratuite à Taghazout ou Tamraght", "Retour gratuit à votre porte"],
-        photo: "Dacia Sandero Stepway garée près de la plage à Tamraght",
+        photo: "Dacia Sandero Stepway bleue avec une plaque HAYFA CARS, garée au-dessus d'une plage",
       },
       {
         title: "Tamraght et la route de la côte",
@@ -100,7 +100,7 @@ const landing: typeof landingEn = {
           "Nous livrons aussi à Tamraght, le village plus calme entre Agadir et Taghazout. Donnez-nous le nom de votre camp ou envoyez une position sur WhatsApp.",
           "La route de la côte part d'Agadir vers le nord, passe par Aourir et Tamraght jusqu'à Taghazout, puis continue vers Imsouane.",
         ],
-        photo: "Vue de la route de la côte entre Tamraght et Taghazout",
+        photo: "Route de la côte le long de l'océan, avec des collines et des montagnes derrière",
       },
       {
         title: "Bon à savoir avant de conduire",
@@ -146,7 +146,7 @@ const landing: typeof landingEn = {
     eyebrow: "Sans caution",
     h1: "Location de voiture à Agadir sans caution.",
     lead: "Gardez votre carte libre pour vos vacances. Plusieurs de nos voitures sont sans aucune caution.",
-    heroPhoto: "Remise des clés devant le garage HAYFA CARS à Agadir",
+    heroPhoto: "Une clé de voiture remise d'une personne à une autre, une voiture blanche au fond",
     highlights: [
       { title: "Sans caution", text: "Sur la Dacia Logan diesel, la Dacia Logan automatique et la Dacia Sandero Stepway." },
       { title: "Rien de bloqué", text: "Aucune somme n'est bloquée sur votre carte pour ces voitures." },
@@ -204,7 +204,7 @@ const landing: typeof landingEn = {
     eyebrow: "Boîte automatique",
     h1: "Location de voiture automatique à Agadir.",
     lead: "Habitué à une automatique ? Notre Dacia Logan automatique se conduit facilement en ville et sur la route de la côte.",
-    heroPhoto: "Dacia Logan automatique garée dans une rue d'Agadir",
+    heroPhoto: "Dacia Logan grise avec une plaque HAYFA CARS sur le front de mer d'Agadir, avec des palmiers et la colline de la Kasbah",
     highlights: [
       { title: "Boîte automatique", text: "Dacia Logan, essence, automatique, 5 places." },
       { title: "Sans caution", text: "Rien n'est bloqué sur votre carte pour cette voiture." },

@@ -102,17 +102,17 @@ const en = {
       surf: {
         title: "Surf pack",
         text: "The Dacia Sandero Stepway, delivered free to your door in Taghazout or Tamraght. Straight to the waves.",
-        photo: "Dacia Sandero Stepway near the beach in Tamraght",
+        photo: "Blue Dacia Sandero Stepway with a HAYFA CARS plate, parked above a beach",
       },
       family: {
         title: "Family pack",
         text: "The Dacia Logan, child seats fitted before you arrive and a second driver. We meet you at airport arrivals.",
-        photo: "Family loading suitcases into a car at Agadir airport",
+        photo: "Family loading suitcases into the boot of a white Dacia Logan with a HAYFA CARS plate",
       },
       roadtrip: {
         title: "Road trip pack",
         text: "The Renault Clio 5 and a second driver to share the long roads: Paradise Valley, Essaouira or the Anti-Atlas.",
-        photo: "Car on a mountain road in the Anti-Atlas",
+        photo: "Blue Renault Clio with a HAYFA CARS plate on a mountain road",
       },
     },
     packFreeDelivery: "Free delivery: {place}",

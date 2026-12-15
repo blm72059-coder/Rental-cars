@@ -26,7 +26,7 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automatic", Landi
     eyebrow: "Agadir Al Massira Airport · AGA",
     h1: "Car hire at Agadir Airport. We meet you at arrivals.",
     lead: "No desk, no queue. Walk out of customs, find us with your name on a sign, and drive away.",
-    heroPhoto: "Our team member holding a name sign in the arrivals hall of Agadir airport",
+    heroPhoto: "White Dacia Logan with HAYFA CARS signs, parked in front of Agadir Al Massira airport",
     highlights: [
       { title: "Meet at arrivals", text: "We wait in the arrivals hall, just after customs." },
       { title: "Your flight number", text: "Add it to your request so we can follow your landing time." },
@@ -109,7 +109,7 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automatic", Landi
           "Travelling with boards? Tell us how many on WhatsApp before you book, and we tell you what is possible.",
         ],
         list: ["Dacia Sandero Stepway, diesel, manual", "Free delivery in Taghazout or Tamraght", "Free return at your door"],
-        photo: "Dacia Sandero Stepway parked near the beach in Tamraght",
+        photo: "Blue Dacia Sandero Stepway with a HAYFA CARS plate, parked above a beach",
       },
       {
         title: "Tamraght and the coast road",
@@ -117,7 +117,7 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automatic", Landi
           "We deliver in Tamraght too, the quieter village between Agadir and Taghazout. Tell us the name of your camp or send a map pin on WhatsApp.",
           "The coast road runs north from Agadir through Aourir and Tamraght to Taghazout, then on towards Imsouane.",
         ],
-        photo: "View of the coast road between Tamraght and Taghazout",
+        photo: "Coast road along the ocean, with hills and mountains behind",
       },
       {
         title: "Good to know before you drive",
@@ -163,7 +163,7 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automatic", Landi
     eyebrow: "No deposit",
     h1: "Rent a car in Agadir with no deposit.",
     lead: "Keep your card free for your holiday. Several of our cars come with no deposit at all.",
-    heroPhoto: "Car keys handed over in front of the HAYFA CARS garage in Agadir",
+    heroPhoto: "A car key handed from one person to another, a white car in the background",
     highlights: [
       { title: "No deposit", text: "On the Dacia Logan diesel, the Dacia Logan automatic and the Dacia Sandero Stepway." },
       { title: "Nothing blocked", text: "No money is held on your card for these cars." },
@@ -221,7 +221,7 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automatic", Landi
     eyebrow: "Automatic gearbox",
     h1: "Automatic car hire in Agadir.",
     lead: "Used to an automatic? Our Dacia Logan automatic is easy to drive in town traffic and on the coast road.",
-    heroPhoto: "Dacia Logan automatic parked on a street in Agadir",
+    heroPhoto: "Silver Dacia Logan with a HAYFA CARS plate on the seafront in Agadir, palm trees and the Kasbah hill behind",
     highlights: [
       { title: "Automatic gearbox", text: "Dacia Logan, petrol, automatic, 5 seats." },
       { title: "No deposit", text: "Nothing is blocked on your card for this car." },

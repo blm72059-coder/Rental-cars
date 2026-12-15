@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { href, type Dict, type Locale } from "@/lib/i18n";
 import { siteName } from "@/lib/format";
@@ -16,16 +17,16 @@ export function navItems(lang: Locale, t: Dict) {
   ];
 }
 
-export function Logo({ lang }: { lang: Locale }) {
+/** HAYFA CARS logo. Made from your logo file by scripts/make-logo.py. */
+export function Logo({ lang, full = false }: { lang: Locale; full?: boolean }) {
+  const name = siteName();
   return (
-    <Link href={href(lang, "/")} className="flex items-center gap-2 text-ink no-underline hover:text-ink">
-      <svg aria-hidden="true" viewBox="0 0 40 40" className="h-9 w-9 shrink-0">
-        <circle cx="20" cy="20" r="20" fill="#0e5e6f" />
-        <circle cx="27" cy="13" r="5" fill="#f3b25a" />
-        <path d="M0 24c5 0 5-3 10-3s5 3 10 3 5-3 10-3 5 3 10 3v16H0Z" fill="#f6efe4" opacity=".9" />
-        <path d="M0 30c5 0 5-3 10-3s5 3 10 3 5-3 10-3 5 3 10 3v10H0Z" fill="#b44a24" opacity=".85" />
-      </svg>
-      <span className="font-display text-lg font-semibold leading-tight">{siteName()}</span>
+    <Link href={href(lang, "/")} className="flex items-center no-underline" aria-label={name}>
+      {full ? (
+        <Image src="/brand/logo-full.png" alt={name} width={152} height={100} className="h-[100px] w-auto" />
+      ) : (
+        <Image src="/brand/logo-header.png" alt={name} width={108} height={48} loading="eager" className="h-12 w-auto md:h-14" />
+      )}
     </Link>
   );
 }

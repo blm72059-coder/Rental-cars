@@ -9,21 +9,21 @@
 export const photos: Record<string, string | null> = {
   "home.hero": "/photos/taghazout-road-car.jpg",
 
-  "pack.surf": null,
-  "pack.family": null,
-  "pack.roadtrip": null,
+  "pack.surf": "/photos/pack-surf.jpg",
+  "pack.family": "/photos/pack-family.jpg",
+  "pack.roadtrip": "/photos/pack-roadtrip.jpg",
 
-  "airport.hero": null,
+  "airport.hero": "/photos/airport-hero.jpg",
   "airport.section1": null,
 
   "taghazout.hero": "/photos/taghazout-road-car.jpg",
-  "taghazout.section1": null,
-  "taghazout.section2": null,
+  "taghazout.section1": "/photos/taghazout-sandero.jpg",
+  "taghazout.section2": "/photos/taghazout-coast-road.jpg",
 
-  "noDeposit.hero": null,
+  "noDeposit.hero": "/photos/no-deposit-hero.jpg",
   "noDeposit.section2": null,
 
-  "automatic.hero": null,
+  "automatic.hero": "/photos/automatic-hero.jpg",
   "automatic.section1": null,
 
   "about.hero": null,

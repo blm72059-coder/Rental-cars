@@ -102,17 +102,17 @@ const fr: typeof en = {
       surf: {
         title: "Pack surf",
         text: "La Dacia Sandero Stepway, livrée gratuitement devant chez vous à Taghazout ou Tamraght. Direction les vagues.",
-        photo: "Dacia Sandero Stepway près de la plage de Tamraght",
+        photo: "Dacia Sandero Stepway bleue avec une plaque HAYFA CARS, garée au-dessus d'une plage",
       },
       family: {
         title: "Pack famille",
         text: "La Dacia Logan, des sièges enfant installés avant votre arrivée et un second conducteur. Accueil à l'aéroport.",
-        photo: "Famille qui charge ses valises dans une voiture à l'aéroport d'Agadir",
+        photo: "Famille qui charge ses valises dans le coffre d'une Dacia Logan blanche avec une plaque HAYFA CARS",
       },
       roadtrip: {
         title: "Pack road trip",
         text: "La Renault Clio 5 et un second conducteur pour partager les longues routes : Paradise Valley, Essaouira ou l'Anti-Atlas.",
-        photo: "Voiture sur une route de montagne dans l'Anti-Atlas",
+        photo: "Renault Clio bleue avec une plaque HAYFA CARS sur une route de montagne",
       },
     },
     packFreeDelivery: "Livraison gratuite : {place}",

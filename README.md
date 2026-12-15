@@ -18,7 +18,6 @@ To see every gap as a yellow **[TO ADD]** label while you work, run `npm run dev
 - [ ] Licence number (agrément), ICE and RC (registre du commerce): hidden until added
 - [ ] Legal operator, only if the rentals are run by another licensed agency
 - [ ] TikTok link (optional)
-- [ ] Logo: the site uses a simple drawn mark and the name "HAYFA CARS" for now
 - [ ] Domain name: set `NEXT_PUBLIC_SITE_URL` on Vercel when you have it
 - [ ] Opening days: the hours (09:00 – 21:00) are shown, but not which days
 
@@ -29,7 +28,8 @@ To see every gap as a yellow **[TO ADD]** label while you work, run `npm run dev
 - [ ] No-deposit supplement per day, if you offer one on cars that have a deposit
 - [ ] Check the Peugeot photo: it shows a car badged **E-208** (electric), but your car is diesel
 - [ ] Check you are allowed to use the Logan, Sandero and Peugeot photos (they look like manufacturer press photos)
-- [ ] Check the Taghazout landing photo: the car in it does not look like one of your 5 models
+- [ ] Check the Taghazout road photo (home page and Taghazout page): the car in it looks like a Dacia Duster, not one of your 5 models
+- [ ] Check the no-deposit photo: it looks like a stock photo and is small (612 px wide)
 
 **Prices and rules**
 - [ ] High season dates and price increase (`data/seasons.ts`, empty for now)
@@ -39,7 +39,7 @@ To see every gap as a yellow **[TO ADD]** label while you work, run `npm run dev
 
 **Texts and photos**
 - [ ] About page: your story (hidden until written)
-- [ ] Page photos in `data/photos.ts`: home, airport, the other Taghazout photos, no-deposit, automatic, packs, about (the Taghazout main photo is done)
+- [ ] Page photos still missing in `data/photos.ts`: about page, airport "how the meeting works" section, automatic "our automatic car" section
 - [ ] Read the page texts in `i18n/landing.en.ts` / `landing.fr.ts` and check every sentence is true for you
   (for example where you meet customers at the airport)
 - [ ] Privacy: how long you keep data, CNDP number
@@ -201,6 +201,10 @@ The other photos (home page, landing pages, packs, about page) are set in **`dat
 Put the file in `public/photos/` and write its path next to the matching name,
 for example `"airport.hero": "/photos/airport-arrivals.jpg",`.
 Until a photo is added, visitors see a calm coloured panel (with the car name for cars).
+
+**Logo.** Your original is in `photos-originals/brand/logo.png`. Its white letters would not show on the
+light website, so `python3 scripts/make-logo.py` makes dark-letter copies in `public/brand/`.
+Run it again if you change the logo.
 
 ---
 
