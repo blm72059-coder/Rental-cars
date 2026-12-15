@@ -1,32 +1,43 @@
-"""Crop car photos to the same 16:10 frame and save optimised JPGs in public/cars/.
+"""Crop photos to a consistent frame and save optimised JPGs in /public.
 
-Usage:  python3 scripts/crop-photos.py
-Edit JOBS below: source file, output name, and the horizontal/vertical centre
-of the car in the photo (0.0 = left/top, 1.0 = right/bottom).
+Usage:  python3 scripts/crop-photos.py   (needs Pillow: pip install pillow)
+
+Edit JOBS below. For each photo:
+  source, output, ratio (width/height), centre_x, centre_y, mirror
+  - centre_x / centre_y: where the subject is (0.0 = left/top, 1.0 = right/bottom)
+  - mirror: True to flip a photo that was saved back to front (text reads backwards)
+Car photos use 16:10. Landing page photos use 4:3.
 Photos are never enlarged. Next.js then serves them as AVIF/WebP at the right size.
 """
 from PIL import Image, ImageOps
 
-RATIO = 16 / 10
 MAX_W = 1600
+CAR = 16 / 10
+PAGE = 4 / 3
 JOBS = [
-    # (source, output, centre_x, centre_y)
-    ("photos-originals/cars/logan-diesel-manual.jpg", "public/cars/dacia-logan-diesel-manual.jpg", 0.50, 0.55),
-    ("photos-originals/cars/peugeot-208.jpg", "public/cars/peugeot-208-style.jpg", 0.50, 0.50),
-    ("photos-originals/cars/clio-5.jpg", "public/cars/renault-clio-5.jpg", 0.50, 0.50),
+    # Cars
+    ("photos-originals/cars/logan-diesel-manual.jpg", "public/cars/dacia-logan-diesel-manual.jpg", CAR, 0.50, 0.55, False),
+    ("photos-originals/cars/logan-petrol-automatic.jpg", "public/cars/dacia-logan-automatic.jpg", CAR, 0.50, 0.47, True),
+    ("photos-originals/cars/sandero-stepway.jpg", "public/cars/dacia-sandero-stepway.jpg", CAR, 0.50, 0.55, False),
+    ("photos-originals/cars/peugeot-208.jpg", "public/cars/peugeot-208-style.jpg", CAR, 0.50, 0.50, False),
+    ("photos-originals/cars/clio-5.jpg", "public/cars/renault-clio-5.jpg", CAR, 0.50, 0.50, False),
+    # Landing pages
+    ("photos-originals/photos/taghazout-road-car.jpg", "public/photos/taghazout-road-car.jpg", PAGE, 0.50, 0.55, False),
 ]
 
-for src, out, cx, cy in JOBS:
+for src, out, ratio, cx, cy, mirror in JOBS:
     im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    if mirror:
+        im = ImageOps.mirror(im)
     w, h = im.size
-    if w / h > RATIO:  # too wide: crop the sides
-        nw, nh = round(h * RATIO), h
+    if w / h > ratio:  # too wide: crop the sides
+        nw, nh = round(h * ratio), h
     else:  # too tall: crop top and bottom
-        nw, nh = w, round(w / RATIO)
+        nw, nh = w, round(w / ratio)
     left = min(max(round(cx * w - nw / 2), 0), w - nw)
     top = min(max(round(cy * h - nh / 2), 0), h - nh)
     im = im.crop((left, top, left + nw, top + nh))
     if nw > MAX_W:
-        im = im.resize((MAX_W, round(MAX_W / RATIO)), Image.LANCZOS)
+        im = im.resize((MAX_W, round(MAX_W / ratio)), Image.LANCZOS)
     im.save(out, "JPEG", quality=82, optimize=True, progressive=True)
     print(f"{out}: {im.size[0]}x{im.size[1]}")

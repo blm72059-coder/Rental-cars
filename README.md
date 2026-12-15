@@ -27,9 +27,9 @@ To see every gap as a yellow **[TO ADD]** label while you work, run `npm run dev
 - [ ] Number of cars of each model (`fleetCount`, never shown to visitors)
 - [ ] Deposit for the Peugeot 208 Style and the Renault Clio 5 (they show "Ask us on WhatsApp")
 - [ ] No-deposit supplement per day, if you offer one on cars that have a deposit
-- [ ] Photos of the **Dacia Logan automatic** and the **Dacia Sandero Stepway** (a plain panel with the name is shown)
 - [ ] Check the Peugeot photo: it shows a car badged **E-208** (electric), but your car is diesel
-- [ ] Check you are allowed to use the Logan and Peugeot photos (they look like manufacturer press photos)
+- [ ] Check you are allowed to use the Logan, Sandero and Peugeot photos (they look like manufacturer press photos)
+- [ ] Check the Taghazout landing photo: the car in it does not look like one of your 5 models
 
 **Prices and rules**
 - [ ] High season dates and price increase (`data/seasons.ts`, empty for now)
@@ -39,7 +39,7 @@ To see every gap as a yellow **[TO ADD]** label while you work, run `npm run dev
 
 **Texts and photos**
 - [ ] About page: your story (hidden until written)
-- [ ] All page photos in `data/photos.ts` (home, airport, Taghazout, no-deposit, automatic, packs, about)
+- [ ] Page photos in `data/photos.ts`: home, airport, the other Taghazout photos, no-deposit, automatic, packs, about (the Taghazout main photo is done)
 - [ ] Read the page texts in `i18n/landing.en.ts` / `landing.fr.ts` and check every sentence is true for you
   (for example where you meet customers at the airport)
 - [ ] Privacy: how long you keep data, CNDP number

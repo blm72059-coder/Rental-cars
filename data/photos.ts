@@ -16,7 +16,7 @@ export const photos: Record<string, string | null> = {
   "airport.hero": null,
   "airport.section1": null,
 
-  "taghazout.hero": null,
+  "taghazout.hero": "/photos/taghazout-road-car.jpg",
   "taghazout.section1": null,
   "taghazout.section2": null,
 

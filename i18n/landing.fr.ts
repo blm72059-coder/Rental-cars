@@ -77,7 +77,7 @@ const landing: typeof landingEn = {
     eyebrow: "Taghazout · Tamraght",
     h1: "Location de voiture à Taghazout, livrée chez vous.",
     lead: "Nous apportons la voiture à votre surf camp, auberge ou appartement, gratuitement. Ensuite, suivez les vagues le long de la côte.",
-    heroPhoto: "Voiture garée au-dessus de la baie de Taghazout",
+    heroPhoto: "Voiture grise sur la route de la côte au-dessus de l'océan, avec un village sur la colline",
     highlights: [
       { title: "Livraison gratuite", text: "À votre surf camp, auberge, villa ou appartement à Taghazout ou Tamraght." },
       { title: "Pack surf", text: "La Dacia Sandero Stepway, livrée là où vous logez." },

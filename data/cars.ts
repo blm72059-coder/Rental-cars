@@ -50,8 +50,11 @@ export const cars: Car[] = [
     priceTiers: tiers(330, 300, 280),
     deposit: 0,
     noDepositPerDay: null,
-    photo: null,
-    photoAlt: null,
+    photo: "/cars/dacia-logan-automatic.jpg",
+    photoAlt: {
+      en: "Grey Dacia Logan saloon, front three-quarter view, on a white background",
+      fr: "Dacia Logan berline grise, vue de trois quarts avant, sur fond blanc",
+    },
     note: null,
   },
   {
@@ -68,8 +71,11 @@ export const cars: Car[] = [
     priceTiers: tiers(330, 300, 280),
     deposit: 0,
     noDepositPerDay: null,
-    photo: null,
-    photoAlt: null,
+    photo: "/cars/dacia-sandero-stepway.jpg",
+    photoAlt: {
+      en: "Green Dacia Sandero Stepway with black roof bars, front three-quarter view",
+      fr: "Dacia Sandero Stepway verte avec barres de toit noires, vue de trois quarts avant",
+    },
     note: null,
   },
   {

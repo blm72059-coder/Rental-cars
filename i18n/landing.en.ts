@@ -94,7 +94,7 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automatic", Landi
     eyebrow: "Taghazout · Tamraght",
     h1: "Rent a car in Taghazout, delivered to your door.",
     lead: "We bring the car to your surf camp, hostel or apartment, free of charge. Then follow the waves along the coast.",
-    heroPhoto: "Car parked above the bay of Taghazout",
+    heroPhoto: "Grey car on the coast road above the ocean, with a village on the hill behind",
     highlights: [
       { title: "Free delivery", text: "To your surf camp, hostel, villa or apartment in Taghazout or Tamraght." },
       { title: "Surf pack", text: "The Dacia Sandero Stepway, delivered where you stay." },
