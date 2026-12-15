@@ -7,55 +7,46 @@ Built with Next.js, TypeScript and Tailwind CSS. No database. Ready for Vercel.
 
 ---
 
-## 1. What you must add before going live
+## 1. What is still missing
 
-The site never invents information. Anything missing shows on the page as a yellow **[TO ADD]** label.
-Replace these before you publish:
+The site never invents information. **Visitors never see a missing detail:** it is hidden,
+and a missing price or deposit shows "Ask us on WhatsApp".
+To see every gap as a yellow **[TO ADD]** label while you work, run `npm run dev`
+(or set `NEXT_PUBLIC_SHOW_MISSING=1`).
 
-**In `data/business.ts`**
-- [ ] Business name
-- [ ] WhatsApp number (international format, digits only, for example `212600000000`)
-- [ ] Phone number as displayed
-- [ ] Email
-- [ ] Address
-- [ ] Opening hours (English and French)
-- [ ] Licence number
-- [ ] Legal operator of the rentals, if it is another licensed agency
-- [ ] Currency: `"EUR"` or `"MAD"` (set to `"EUR"` now)
-- [ ] Instagram and Google Maps links (optional)
+**Business (`data/business.ts`)**
+- [ ] Licence number (agrément), ICE and RC (registre du commerce): hidden until added
+- [ ] Legal operator, only if the rentals are run by another licensed agency
+- [ ] TikTok link (optional)
+- [ ] Logo: the site uses a simple drawn mark and the name "HAYFA CARS" for now
+- [ ] Domain name: set `NEXT_PUBLIC_SITE_URL` on Vercel when you have it
+- [ ] Opening days: the hours (09:00 – 21:00) are shown, but not which days
 
-**In `data/cars.ts`** — for each car:
-- [ ] Model, year, gearbox, type, seats, doors, suitcases, fuel, air conditioning
-- [ ] Price per day and refundable deposit
-- [ ] Photo and photo description
-- The four cars there now are empty slots. Add or remove cars as you need.
+**Cars (`data/cars.ts`)** — for each of the 5 cars
+- [ ] Air conditioning (yes / no), doors, number of large suitcases
+- [ ] Number of cars of each model (`fleetCount`, never shown to visitors)
+- [ ] Deposit for the Peugeot 208 Style and the Renault Clio 5 (they show "Ask us on WhatsApp")
+- [ ] No-deposit supplement per day, if you offer one on cars that have a deposit
+- [ ] Photos of the **Dacia Logan automatic** and the **Dacia Sandero Stepway** (a plain panel with the name is shown)
+- [ ] Check the Peugeot photo: it shows a car badged **E-208** (electric), but your car is diesel
+- [ ] Check you are allowed to use the Logan and Peugeot photos (they look like manufacturer press photos)
 
-**In `data/extras.ts`**
-- [ ] Price of: child seat, surf rack, second driver, no-deposit option (and whether each is per day or per rental)
+**Prices and rules**
+- [ ] High season dates and price increase (`data/seasons.ts`, empty for now)
+- [ ] Surf rack price (`data/extras.ts`, hidden for now) and full cover price per day (hidden)
+- [ ] In `data/rules.ts`: minimum age, years with licence, excess, mileage, fuel rule, cancellation, payment methods, accepted currencies
+- [ ] Confirm that pick-up at your agency is free (`office` in `data/places.ts`)
 
-**In `data/places.ts`**
-- [ ] Delivery fee for each place: airport, Agadir city, Taghazout, Tamraght, office
-- [ ] Check `chargeReturnFee` (now `true`: the fee is charged for pick-up AND for return at that place)
+**Texts and photos**
+- [ ] About page: your story (hidden until written)
+- [ ] All page photos in `data/photos.ts` (home, airport, Taghazout, no-deposit, automatic, packs, about)
+- [ ] Read the page texts in `i18n/landing.en.ts` / `landing.fr.ts` and check every sentence is true for you
+  (for example where you meet customers at the airport)
+- [ ] Privacy: how long you keep data, CNDP number
+- [ ] **The terms, privacy and cookie pages are drafts and must be reviewed by a lawyer.**
+- [ ] Real reviews in `data/reviews.ts` (the section stays hidden until you add one)
 
-**In `data/rules.ts`** (English and French)
-- [ ] Insurance, excess, mileage, fuel rule, cancellation, minimum age, licence, no-deposit conditions, payment
-
-**In `data/reviews.ts`**
-- [ ] Real reviews only. The reviews section stays hidden until you add one.
-
-**Texts in `i18n/pages.en.ts` and `i18n/pages.fr.ts`**
-- [ ] About page: your story
-- [ ] Terms: applicable law and court
-- [ ] Privacy: how long you keep data, other services you use, CNDP number
-- [ ] Cookies: exact list of Google cookies
-- [ ] **All three legal pages are drafts and must be reviewed by a lawyer.**
-
-**Photos** — every grey-blue box marked **PHOTO TO ADD** says which photo to take (see section 5).
-
-**Please also read the page texts** in `i18n/landing.en.ts` / `landing.fr.ts` and check that every
-sentence is true for your agency (for example: where you meet customers at the airport, how you return cars).
-
-To find every remaining placeholder, search the project for `TO ADD` and for `null` in the `data` folder.
+To find every gap: run `npm run dev` and look for the yellow labels, or search for `null` in the `data` folder.
 
 ---
 
@@ -92,32 +83,47 @@ All your information lives in the **`data`** folder. You never need to touch the
 
 | File | What is inside |
 | --- | --- |
-| `data/business.ts` | Name, phone, WhatsApp, email, address, hours, licence, currency |
-| `data/cars.ts` | Your cars, prices per day, deposits, photos |
-| `data/extras.ts` | Child seat, surf rack, second driver, no-deposit option |
-| `data/places.ts` | Pick-up and return places, delivery fees, WhatsApp codes |
-| `data/rules.ts` | Insurance, excess, mileage, fuel, cancellation, age, licence |
-| `data/packs.ts` | Surf, Family and Road trip packs (which extras they include) |
+| `data/business.ts` | Name, phone, WhatsApp, email, address, hours, legal numbers, social links, currency, minimum days |
+| `data/cars.ts` | Your cars, prices by rental length, deposits, photos |
+| `data/seasons.ts` | High season dates and price increase |
+| `data/extras.ts` | Child seat, second driver, surf rack, full cover |
+| `data/places.ts` | Pick-up and return places, delivery and one-way fees |
+| `data/rules.ts` | Insurance, documents, excess, mileage, fuel, cancellation, age, licence, payment |
+| `data/packs.ts` | Surf, Family and Road trip packs (which car and extras) |
 | `data/reviews.ts` | Real customer reviews |
 | `data/photos.ts` | Photos for the home page, landing pages, packs and about page |
 
 Rules for editing:
-- Text goes between quotes: `name: "Atlas Cars",`
-- Numbers have no quotes: `pricePerDay: 35,`
-- `null` means "not known yet" and shows **[TO ADD]**.
+- Text goes between quotes: `model: "Dacia Logan",`
+- Numbers have no quotes: `deposit: 3000,`
+- `null` means "not known yet": the detail is hidden from visitors.
+- `deposit: 0` means **no deposit**.
 - Keep the commas at the end of lines.
 
+**Prices by rental length.** Each car has three prices per day:
+`priceTiers: tiers(330, 300, 280),` means 330 MAD per day for 3 to 6 days, 300 MAD for 7 to 29 days,
+and 280 MAD for 30 days or more. The booking form picks the right one from the dates.
+The minimum rental (3 days) is `minDays` in `data/business.ts`.
+
+**High season.** In `data/seasons.ts`, add for example
+`{ name: "Summer", from: "07-01", to: "08-31", increasePercent: 20 },`.
+The increase applies when the pick-up date falls in that season.
+
 **Add a car:** copy one whole block `{ ... },` in `data/cars.ts`, paste it below, and change the values.
-The `slug` is the web address of the car page (`/cars/dacia-sandero`): use lowercase letters, numbers and dashes.
+The `slug` is the web address of the car page (`/cars/dacia-sandero-stepway`): use lowercase letters, numbers and dashes.
+`gearbox` is `"manual"` or `"automatic"`, `fuel` is `"diesel"` or `"petrol"`. The filters on the site use them.
 
 **How the total is calculated** (in `lib/pricing.ts`):
-`days × price per day + extras + delivery fees`.
+`days × price per day (for that length) + extras + return fee`.
 Every started 24 hours counts as one day. Extras marked `"day"` are multiplied by the number of days.
-The refundable deposit is shown separately and is never added to the total.
-If any price is still `null`, the total shows **[TO ADD]** instead of a wrong number.
+The deposit is shown separately and is never added to the total.
+If a price is missing, the total says "Ask us on WhatsApp" instead of a wrong number.
+
+Examples with the current prices: 3 days = 990 MAD, 7 days = 2,100 MAD, 30 days = 8,400 MAD.
+7 days with a child seat and a second driver = 2,800 MAD. 30 days returned in Casablanca = 9,800 MAD.
 
 **All website texts** are in the **`i18n`** folder:
-`en.ts` / `fr.ts` (common texts and home page), `landing.*.ts` (airport, Taghazout, no-deposit, automatic/SUV pages),
+`en.ts` / `fr.ts` (common texts and home page), `landing.*.ts` (airport, Taghazout, no-deposit, automatic pages),
 `pages.*.ts` (cars, booking form, FAQ, about, contact, legal pages). Keep the same keys in English and French.
 
 ---
@@ -166,7 +172,7 @@ Every WhatsApp message ends with a short code showing where it came from:
 | `(AIRPORT)` | Agadir airport page |
 | `(TGZ)` | Taghazout page |
 | `(NODEP)` | No-deposit page |
-| `(AUTO)` | Automatic and SUV page |
+| `(AUTO)` | Automatic page |
 | `(CARS)` | Cars list |
 | `(CAR-<SLUG>)` | A car page |
 | `(BOOK-<CODE>)` | Booking form, with the page the visitor started from, for example `(BOOK-TGZ)` |
@@ -176,15 +182,25 @@ Every WhatsApp message ends with a short code showing where it came from:
 
 ## 5. Add your photos
 
-1. Use real photos, landscape, at least 1600 pixels wide, JPG or WebP. Keep each file under 500 KB if you can.
-2. Put car photos in `public/cars/`, for example `public/cars/dacia-sandero.jpg`.
-3. In `data/cars.ts`, set `photo: "/cars/dacia-sandero.jpg"` and describe it:
-   `photoAlt: { en: "White Dacia Sandero parked by the beach", fr: "Dacia Sandero blanche garée près de la plage" },`
-4. The site resizes and compresses photos automatically.
+Only use your own photos. Never use photos found on the internet.
+
+1. Put the original in `photos-originals/cars/`, for example `photos-originals/cars/dacia-sandero-stepway.jpg`.
+   Use landscape photos, at least 1600 pixels wide if you can.
+2. Add a line for it in the `JOBS` list at the top of `scripts/crop-photos.py`, for example
+   `("photos-originals/cars/dacia-sandero-stepway.jpg", "public/cars/dacia-sandero-stepway.jpg", 0.50, 0.50),`
+   (the two numbers place the centre of the crop). Then crop them all the same way (16:10, at most 1600 px wide, compressed):
+   ```bash
+   python3 scripts/crop-photos.py
+   ```
+   This writes the cropped files to `public/cars/` (it needs Python and Pillow: `pip install pillow`).
+3. In `data/cars.ts`, set `photo: "/cars/dacia-sandero-stepway.jpg"` and describe what the photo shows:
+   `photoAlt: { en: "White Dacia Sandero Stepway parked by the beach", fr: "Dacia Sandero Stepway blanche garée près de la plage" },`
+4. The site also resizes and compresses photos for each screen.
 
 The other photos (home page, landing pages, packs, about page) are set in **`data/photos.ts`**.
-Each placeholder on the site says which photo to take. Put the file in `public/photos/` and write its path
-next to the matching name, for example `"airport.hero": "/photos/airport-arrivals.jpg",`.
+Put the file in `public/photos/` and write its path next to the matching name,
+for example `"airport.hero": "/photos/airport-arrivals.jpg",`.
+Until a photo is added, visitors see a calm coloured panel (with the car name for cars).
 
 ---
 

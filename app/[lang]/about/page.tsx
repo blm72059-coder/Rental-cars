@@ -9,6 +9,7 @@ import { Section } from "@/components/sections/Section";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Icon } from "@/components/ui/Icon";
 import { Fill, Marked } from "@/components/ui/ToAdd";
+import { complete, hasMissing, showMissing } from "@/lib/missing";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -22,14 +23,26 @@ export default async function AboutPage({ params }: Props) {
   const lang = (await params).lang as Locale;
   const t = getDict(lang);
   const p = t.pages.about;
+  const legal = complete<[string, string | null]>(
+    [
+      [t.footer.operator, business.legalOperator ?? business.name],
+      [t.footer.licence, business.licenceNumber],
+      ["ICE", business.ice],
+      ["RC", business.rc],
+      [t.pages.contact.address, business.address],
+    ],
+    ([, v]) => v,
+  );
   return (
     <Shell lang={lang} t={t} path="/about" code="ABOUT">
       <PageHero title={p.h1} lead={p.lead} photo={p.photo} photoSrc={photo("about.hero")} photoTitle={t.common.photoToAdd} />
-      <Section id="story" title={p.storyTitle} tone="shell">
-        <p className="max-w-2xl text-lg">
-          <Marked text={p.story} />
-        </p>
-      </Section>
+      {(showMissing || !hasMissing(p.story)) && (
+        <Section id="story" title={p.storyTitle} tone="shell">
+          <p className="max-w-2xl text-lg">
+            <Marked text={p.story} />
+          </p>
+        </Section>
+      )}
       <Section id="how" title={p.howTitle}>
         <ul className="grid gap-4 md:grid-cols-2">
           {p.how.map((h) => (
@@ -42,18 +55,12 @@ export default async function AboutPage({ params }: Props) {
       </Section>
       <Section id="legal" title={p.legalTitle} tone="shell">
         <dl className="max-w-xl space-y-3">
-          <div>
-            <dt className="font-bold">{t.footer.licence}</dt>
-            <dd><Fill value={business.licenceNumber} label="licence number" /></dd>
-          </div>
-          <div>
-            <dt className="font-bold">{t.footer.operator}</dt>
-            <dd><Fill value={business.legalOperator ?? business.name} label="legal operator" /></dd>
-          </div>
-          <div>
-            <dt className="font-bold">{t.pages.contact.address}</dt>
-            <dd><Fill value={business.address} label="address" /></dd>
-          </div>
+          {legal.map(([label, value]) => (
+            <div key={label}>
+              <dt className="font-bold">{label}</dt>
+              <dd><Fill value={value} label={label} /></dd>
+            </div>
+          ))}
         </dl>
       </Section>
       <div className="bg-shell pb-4">

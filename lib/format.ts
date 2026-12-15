@@ -5,7 +5,11 @@ export const TO_ADD = "[TO ADD]";
 
 export function money(amount: number | null | undefined, lang: Locale): string {
   if (amount === null || amount === undefined || Number.isNaN(amount)) return TO_ADD;
-  return new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-GB", {
+  const locale = lang === "fr" ? "fr-FR" : "en-GB";
+  // Dirhams are written "330 MAD" in Morocco, in both languages.
+  if (business.currency === "MAD")
+    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: amount % 1 === 0 ? 0 : 2 }).format(amount)}\u00a0MAD`;
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: business.currency,
     maximumFractionDigits: amount % 1 === 0 ? 0 : 2,

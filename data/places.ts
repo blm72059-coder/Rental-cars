@@ -1,20 +1,24 @@
 import type { Place } from "./types";
 
 // ─────────────────────────────────────────────────────────────
-//  PICK-UP AND RETURN PLACES
-//  `fee` is charged for each trip: once for pick-up at this place, and once
-//  for return at this place (see `chargeReturnFee` below). 0 = free, null = not set yet.
-//  `code` is added to WhatsApp messages so you know where it came from.
+//  PICK-UP AND RETURN PLACES (fees in MAD)
+//  `fee`: 0 = free, null = not set (visitors see "Ask us on WhatsApp").
+//  The pick-up place fee is charged once, and the return place fee once.
+//  `pickup` / `return`: where the car can be collected or returned.
+//  `code` is added to WhatsApp messages.
 // ─────────────────────────────────────────────────────────────
 
 export const places: Place[] = [
-  { id: "airport", name: { en: "Agadir Airport (AGA)", fr: "Aéroport d'Agadir (AGA)" }, fee: null, code: "AGA" },
-  { id: "agadir", name: { en: "Agadir city / hotel", fr: "Agadir ville / hôtel" }, fee: null, code: "AGD" },
-  { id: "taghazout", name: { en: "Taghazout", fr: "Taghazout" }, fee: null, code: "TGZ" },
-  { id: "tamraght", name: { en: "Tamraght", fr: "Tamraght" }, fee: null, code: "TMR" },
-  { id: "office", name: { en: "Our office", fr: "Notre agence" }, fee: null, code: "OFC" },
+  { id: "airport", name: { en: "Agadir Airport (AGA)", fr: "Aéroport d'Agadir (AGA)" }, fee: 0, code: "AGA", pickup: true, return: true },
+  { id: "agadir", name: { en: "Agadir city / hotel", fr: "Agadir ville / hôtel" }, fee: 0, code: "AGD", pickup: true, return: true },
+  { id: "taghazout", name: { en: "Taghazout", fr: "Taghazout" }, fee: 0, code: "TGZ", pickup: true, return: true },
+  { id: "tamraght", name: { en: "Tamraght", fr: "Tamraght" }, fee: 0, code: "TMR", pickup: true, return: true },
+  { id: "office", name: { en: "Our agency (Agadir)", fr: "Notre agence (Agadir)" }, fee: 0, code: "OFC", pickup: true, return: true },
+  // One-way drop-off: return only
+  { id: "marrakech", name: { en: "Marrakech (one-way drop-off)", fr: "Marrakech (retour aller simple)" }, fee: 900, code: "RAK", pickup: false, return: true },
+  { id: "essaouira", name: { en: "Essaouira (one-way drop-off)", fr: "Essaouira (retour aller simple)" }, fee: 900, code: "ESU", pickup: false, return: true },
+  { id: "casablanca", name: { en: "Casablanca (one-way drop-off)", fr: "Casablanca (retour aller simple)" }, fee: 1400, code: "CAS", pickup: false, return: true },
 ];
 
-// true: the return fee is charged too (pick-up fee + return fee).
-// false: only the pick-up place fee is charged.
+// true: the return place fee is charged too (needed for one-way drop-off fees).
 export const chargeReturnFee = true;

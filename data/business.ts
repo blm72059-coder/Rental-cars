@@ -1,41 +1,52 @@
 // ─────────────────────────────────────────────────────────────
 //  YOUR BUSINESS DETAILS
 //  Replace each `null` with the real value between quotes.
-//  Example: name: "Atlas Cars Agadir",
+//  A `null` value is hidden from visitors.
 // ─────────────────────────────────────────────────────────────
 
 export const business = {
-  name: null as string | null,
+  name: "HAYFA CARS" as string | null,
 
   // WhatsApp number in international format, digits only, no + or spaces.
-  // Example: "212600000000"
-  whatsapp: null as string | null,
+  whatsapp: "212663100304" as string | null,
 
-  // Phone number as you want it displayed. Example: "+212 6 00 00 00 00"
-  phoneDisplay: null as string | null,
+  // Phone number as displayed.
+  phoneDisplay: "+212 663 100 304" as string | null,
 
-  email: null as string | null,
+  // 24/7 breakdown assistance number, as displayed.
+  breakdownPhone: "+212 663 100 304" as string | null,
 
-  address: null as string | null,
+  email: "Adam.alsharif11@gmail.com" as string | null,
+
+  address: "GARAGE N° 36, Rue 904, Agadir 80000" as string | null,
   city: "Agadir",
+  postalCode: "80000",
   country: "MA",
 
-  // Opening hours, written for people. Example: "Every day, 8:00 to 21:00"
-  hours: { en: null as string | null, fr: null as string | null },
+  // Opening hours, written for people.
+  hours: { en: "09:00 – 21:00" as string | null, fr: "09:00 – 21:00" as string | null },
 
-  // Your rental licence (agrément) number.
-  licenceNumber: null as string | null,
+  // Legal numbers. Hidden until filled in.
+  licenceNumber: null as string | null, // agrément
+  ice: null as string | null,
+  rc: null as string | null, // Registre du commerce
 
   // If the rentals are legally run by another licensed agency, put its name here.
-  // Leave null if you are the legal operator.
   legalOperator: null as string | null,
 
-  // Currency used for every price on the site: "EUR" or "MAD".
-  currency: "EUR" as "EUR" | "MAD",
+  // Currency used for every price on the site.
+  currency: "MAD" as "EUR" | "MAD",
 
-  // Social links (optional)
-  instagram: null as string | null,
+  // Shortest rental, in days.
+  minDays: 3,
 
-  // Google Maps link to your office (optional)
-  mapsUrl: null as string | null,
+  instagram: "https://www.instagram.com/hayfa_cars__location_voiture/" as string | null,
+  facebook: "https://www.facebook.com/profile.php?id=100063028909634" as string | null,
+  tiktok: null as string | null,
+
+  mapsUrl:
+    "https://www.google.com/maps/place/Hayfa+cars/@30.4024192,-9.5555975,804m/data=!3m2!1e3!4b1!4m6!3m5!1s0xdb3b78620d4d07d:0x8158fe8788be9d46!8m2!3d30.4024146!4d-9.5530172!16s%2Fg%2F11v0b4h908" as
+      | string
+      | null,
+  geo: { lat: 30.4024146, lng: -9.5530172 },
 };

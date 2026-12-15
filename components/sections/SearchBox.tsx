@@ -14,6 +14,7 @@ type Labels = {
   errPlace: string;
   errPickup: string;
   errDropoff: string;
+  errMinDays: string;
 };
 
 type Props = {
@@ -22,6 +23,8 @@ type Props = {
   defaultPlace?: string;
   labels: Labels;
   page: string;
+  /** Minimum rental length in days (business.minDays). */
+  minDays?: number;
 };
 
 export function todayIso() {
@@ -30,7 +33,7 @@ export function todayIso() {
   return d.toISOString().slice(0, 10);
 }
 
-export function SearchBox({ action, places, defaultPlace = "", labels, page }: Props) {
+export function SearchBox({ action, places, defaultPlace = "", labels, page, minDays = 1 }: Props) {
   const id = useId();
   const router = useRouter();
   const [min, setMin] = useState<string | undefined>(undefined);
@@ -48,6 +51,7 @@ export function SearchBox({ action, places, defaultPlace = "", labels, page }: P
     if (!place) next.place = labels.errPlace;
     if (!from || from < today) next.from = labels.errPickup;
     if (!to || (from && to <= from)) next.to = labels.errDropoff;
+    else if (from && (Date.parse(to) - Date.parse(from)) / 86_400_000 < minDays) next.to = labels.errMinDays;
     setErrors(next);
     if (Object.keys(next).length) {
       const first = next.place ? "place" : next.from ? "from" : "to";

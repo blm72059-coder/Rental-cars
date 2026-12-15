@@ -6,7 +6,7 @@ export const staticPaths = [
   "/agadir-airport",
   "/taghazout",
   "/no-deposit",
-  "/automatic-suv",
+  "/automatic",
   "/cars",
   "/book",
   "/about",

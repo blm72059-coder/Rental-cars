@@ -1,11 +1,12 @@
 import { Marked } from "@/components/ui/ToAdd";
+import { complete } from "@/lib/missing";
 
 export type FaqItem = { q: string; a: string };
 
 export function Faq({ items }: { items: FaqItem[] }) {
   return (
     <div className="divide-y divide-ink/15 rounded-2xl border border-ink/15 bg-shell">
-      {items.map((f) => (
+      {complete(items, (f) => f.a).map((f) => (
         <details key={f.q} className="group px-4 md:px-6">
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
             {f.q}

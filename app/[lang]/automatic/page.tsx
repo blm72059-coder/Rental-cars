@@ -7,11 +7,11 @@ type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = (await params).lang as Locale;
-  const L = getDict(lang).landing.automaticSuv;
-  return pageMeta(lang, landingConfig.automaticSuv.path, L.metaTitle, L.metaDescription);
+  const L = getDict(lang).landing.automatic;
+  return pageMeta(lang, landingConfig.automatic.path, L.metaTitle, L.metaDescription);
 }
 
 export default async function Page({ params }: Props) {
   const lang = (await params).lang as Locale;
-  return <LandingPage id="automaticSuv" lang={lang} />;
+  return <LandingPage id="automatic" lang={lang} />;
 }

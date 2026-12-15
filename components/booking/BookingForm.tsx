@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { cars } from "@/data/cars";
-import { extras } from "@/data/extras";
-import { places } from "@/data/places";
 import { packs } from "@/data/packs";
 import { business } from "@/data/business";
 import {
@@ -12,8 +10,14 @@ import {
   carLabel,
   carSlugs,
   daysLabel,
+  carDailyPrice,
+  minDays,
+  offeredExtras,
+  pickupPlaces,
   placeIds,
   quoteFor,
+  returnPlaceIds,
+  returnPlaces,
   type BookT,
 } from "@/lib/booking";
 import { parseDateTime, validateBooking, type BookingInput, type Errors, type Field } from "@/lib/validate";
@@ -21,13 +25,13 @@ import { money } from "@/lib/format";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { getAttribution, track } from "@/lib/track";
 import { Icon } from "@/components/ui/Icon";
-import { Marked } from "@/components/ui/ToAdd";
 import { Turnstile } from "./Turnstile";
+import type { Dict } from "@/lib/i18n";
 
 type Props = {
   lang: "en" | "fr";
   t: BookT;
-  common: { manual: string; automatic: string; seats: string; photoToAdd: string; refundableDeposit: string; pricePerDay: string };
+  common: Dict["common"];
   privacyHref: string;
   homeHref: string;
 };
@@ -64,7 +68,7 @@ const emptyInput = (lang: "en" | "fr"): BookingInput => ({
 });
 
 const STEP_FIELDS: Record<Step, Field[]> = {
-  1: ["pickupPlace", "returnPlace", "pickupDate", "returnDate"],
+  1: ["pickupPlace", "returnPlace", "pickupDate", "returnDate", "duration"],
   2: ["car"],
   3: ["name", "phone", "email", "flight"],
 };
@@ -92,10 +96,11 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
     setMinDate(localNow().date);
     const q = new URLSearchParams(window.location.search);
     const next = emptyInput(lang);
-    const place = q.get("place");
+    const pack = packs.find((p) => p.id === q.get("pack"));
+    const place = q.get("place") ?? pack?.place ?? null;
     if (place && placeIds.includes(place)) {
       next.pickupPlace = place;
-      next.returnPlace = place;
+      if (returnPlaceIds.includes(place)) next.returnPlace = place;
     }
     const from = q.get("from");
     const to = q.get("to");
@@ -103,7 +108,7 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
     if (to && /^\d{4}-\d{2}-\d{2}$/.test(to)) next.returnDate = to;
     const car = q.get("car");
     if (car && carSlugs.includes(car)) next.car = car;
-    const pack = packs.find((p) => p.id === q.get("pack"));
+    else if (pack) next.car = pack.car;
     if (pack) for (const e of pack.extras) next.extras[e] = 1;
     next.src = (q.get("src") ?? "").replace(/[^A-Z0-9-]/gi, "").slice(0, 12).toUpperCase();
     setInput(next);
@@ -125,14 +130,16 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
   const set = useCallback(<K extends keyof BookingInput>(key: K, value: BookingInput[K]) => {
     setInput((prev) => {
       const next = { ...prev, [key]: value };
-      if (key === "pickupPlace" && !returnTouched) next.returnPlace = value as string;
+      if (key === "pickupPlace" && !returnTouched && returnPlaceIds.includes(value as string)) next.returnPlace = value as string;
       return next;
     });
     setErrors((prev) => {
       const field = (key === "pickupTime" ? "pickupDate" : key === "returnTime" ? "returnDate" : key) as Field;
-      if (!prev[field]) return prev;
+      const dateKey = ["pickupDate", "pickupTime", "returnDate", "returnTime"].includes(key as string);
+      if (!prev[field] && !(dateKey && prev.duration)) return prev;
       const copy = { ...prev };
       delete copy[field];
+      if (dateKey) delete copy.duration;
       return copy;
     });
   }, [returnTouched]);
@@ -148,7 +155,7 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
   }
 
   function check(upTo: Step, opts: { forWhatsapp?: boolean } = {}): boolean {
-    const all = validateBooking(input, { minPickup: minPickup(), placeIds, carSlugs, step: upTo });
+    const all = validateBooking(input, { minPickup: minPickup(), placeIds, returnPlaceIds, carSlugs, minDays, step: upTo });
     if (opts.forWhatsapp) {
       delete all.phone; // they are writing from their phone
       if (!input.email.trim()) delete all.email;
@@ -234,7 +241,7 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
   const selectClass =
     "field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22%2312303a%22 d=%22M7 10l5 5 5-5z%22/></svg>')] bg-[length:1.5rem] bg-[right_0.6rem_center] bg-no-repeat pr-9";
 
-  const m = (v: number | null) => (v === null ? "[TO ADD]" : money(v, lang));
+  const m = (v: number | null) => (v === null ? common.askWhatsapp : money(v, lang));
 
   // ── Success screen ─────────────────────────────────
   if (status === "sent") {
@@ -343,7 +350,7 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
                 <label htmlFor={`${id}-pickupPlace`} className="field-label">{b.pickupPlace}</label>
                 <select {...aria("pickupPlace")} value={input.pickupPlace} onChange={(e) => set("pickupPlace", e.target.value)} className={selectClass}>
                   <option value="">{b.choosePlace}</option>
-                  {places.map((p) => (
+                  {pickupPlaces.map((p) => (
                     <option key={p.id} value={p.id}>{p.name[lang]}</option>
                   ))}
                 </select>
@@ -373,8 +380,11 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
                   className={selectClass}
                 >
                   <option value="">{b.choosePlace}</option>
-                  {places.map((p) => (
-                    <option key={p.id} value={p.id}>{p.name[lang]}</option>
+                  {returnPlaces.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name[lang]}
+                      {p.fee ? ` (+${money(p.fee, lang)})` : ""}
+                    </option>
                   ))}
                 </select>
                 {err("returnPlace", b.errors.returnPlace)}
@@ -389,7 +399,10 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
                   {TIMES.map((x) => <option key={x}>{x}</option>)}
                 </select>
               </div>
-              <div className="col-span-2 -mt-3">{err("returnDate", b.errors.returnDate)}</div>
+              <div className="col-span-2 -mt-3">
+                {err("returnDate", b.errors.returnDate)}
+                {err("duration", b.errors.duration)}
+              </div>
             </div>
           )}
 
@@ -419,16 +432,23 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
                       />
                       <span className="flex-1">
                         <span className="block text-lg font-bold">
-                          <Marked text={car.model ? carLabel(car.slug, t) : `[TO ADD: car model] · ${car.category ? t.categories[car.category] : ""}`} />
+                          {car.model}
+                          {car.year ? <span className="font-normal text-ink-soft"> ({car.year})</span> : null}
                         </span>
-                        <span className="mt-1 block text-ink-soft">
-                          {car.gearbox ? (car.gearbox === "manual" ? common.manual : common.automatic) : "[TO ADD: gearbox]"}
-                          {" · "}
-                          {car.seats ? common.seats.replace("{n}", String(car.seats)) : "[TO ADD: seats]"}
+                        <span className="mt-2 flex flex-wrap gap-2">
+                          <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.95rem] font-bold ${car.gearbox === "automatic" ? "bg-atlantic text-white" : "bg-foam text-ink"}`}>
+                            <Icon name="gear" className="h-4 w-4" />
+                            {car.gearbox === "manual" ? common.manual : common.automatic}
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-0.5 text-[0.95rem] font-bold ring-1 ring-ink/15">
+                            <Icon name="fuel" className="h-4 w-4 text-atlantic" />
+                            {common.fuels[car.fuel]}
+                          </span>
+                          {car.seats ? <span className="inline-flex items-center rounded-full bg-sand px-2.5 py-0.5 text-[0.95rem] ring-1 ring-ink/15">{common.seats.replace("{n}", String(car.seats))}</span> : null}
                         </span>
                         <span className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
                           <span>
-                            <strong>{m(car.pricePerDay)}</strong> {t.pages.book.perDay}
+                            <strong>{m(carDailyPrice(car, q.days, input.pickupDate))}</strong> {t.pages.book.perDay}
                           </span>
                           {datesOk && (
                             <span>
@@ -436,7 +456,7 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
                             </span>
                           )}
                           <span className="text-ink-soft">
-                            {common.refundableDeposit}: {m(car.deposit)}
+                            {common.refundableDeposit}: {car.deposit === 0 ? common.noDeposit : m(car.deposit)}
                           </span>
                         </span>
                       </span>
@@ -452,7 +472,7 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
               <fieldset>
                 <legend className="text-xl font-bold">{b.extrasTitle}</legend>
                 <ul className="mt-3 grid gap-3">
-                  {extras.map((e) => {
+                  {offeredExtras.map((e) => {
                     const qty = input.extras[e.id] ?? 0;
                     const price = (
                       <span className="text-ink-soft">
@@ -669,7 +689,7 @@ function Summary({
   m: (v: number | null) => string;
 }) {
   const b = t.pages.book;
-  const chosen = extras.filter((e) => (input.extras[e.id] ?? 0) > 0);
+  const chosen = offeredExtras.filter((e) => (input.extras[e.id] ?? 0) > 0);
   return (
     <section aria-labelledby="summary-title" className="card p-5">
       <h2 id="summary-title" className="text-2xl">{b.summary}</h2>
@@ -678,7 +698,7 @@ function Summary({
       ) : (
         <dl className="mt-4 space-y-2.5">
           <Row
-            label={input.car ? b.carLine.replace("{car}", carLabel(input.car, t)).replace("{days}", daysLabel(q.days, t)) : b.noCar}
+            label={input.car ? b.carLine.replace("{car}", carLabel(input.car, t)).replace("{days}", daysLabel(q.days, t)).replace("{price}", m(q.pricePerDay)) : b.noCar}
             value={input.car ? m(q.carTotal) : "—"}
           />
           {chosen.map((e) => {
@@ -686,19 +706,19 @@ function Summary({
             const line = e.price === null ? null : e.price * n * (e.per === "day" ? q.days : 1);
             return <Row key={e.id} label={`${e.name[lang]}${n > 1 ? ` ×${n}` : ""}`} value={m(line)} />;
           })}
-          <Row label={b.deliveryLine} value={m(q.deliveryTotal)} />
+          <Row label={b.deliveryLine} value={q.deliveryTotal === 0 ? b.free : m(q.deliveryTotal)} />
           <Row label={b.total} value={input.car ? m(q.total) : "—"} strong />
         </dl>
       )}
       <div className="mt-5 rounded-xl bg-sand px-4 py-3">
         <p className="font-bold">
-          {input.extras["no-deposit"] ? b.noDeposit : `${b.deposit}: ${input.car ? m(q.deposit) : "—"}`}
+          {input.car && q.deposit === 0 ? b.noDeposit : `${b.deposit}: ${input.car ? m(q.deposit) : "—"}`}
         </p>
-        <p className="text-[0.95rem] text-ink-soft">{b.depositNote}</p>
+        {!(input.car && q.deposit === 0) && <p className="text-[0.95rem] text-ink-soft">{b.depositNote}</p>}
       </div>
       {datesOk && input.car && !q.complete && (
         <p className="mt-4 text-[0.95rem]">
-          <Marked text={`[TO ADD] ${b.incomplete}`} />
+          {b.incomplete}
         </p>
       )}
     </section>
@@ -709,10 +729,10 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
   return (
     <div className={`flex items-baseline justify-between gap-4 ${strong ? "border-t-2 border-ink pt-3 text-xl font-bold" : ""}`}>
       <dt className={strong ? "" : "text-ink-soft"}>
-        <Marked text={label} />
+        {label}
       </dt>
       <dd className={`text-right ${strong ? "font-display" : "font-bold"}`}>
-        <Marked text={value} />
+        {value}
       </dd>
     </div>
   );

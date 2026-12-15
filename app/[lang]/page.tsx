@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cars } from "@/data/cars";
-import { places } from "@/data/places";
+import { minDays, pickupPlaces } from "@/lib/booking";
 import { alternates, fmt, getDict, href, type Locale } from "@/lib/i18n";
 import { siteName } from "@/lib/format";
 import { fillRules } from "@/lib/rules";
@@ -10,7 +10,7 @@ import { businessJsonLd } from "@/lib/schema";
 import { Shell } from "@/components/layout/Shell";
 import { SearchBox } from "@/components/sections/SearchBox";
 import { Promises } from "@/components/sections/Promises";
-import { CarCard } from "@/components/sections/CarCard";
+import { CarList } from "@/components/sections/CarList";
 import { Section } from "@/components/sections/Section";
 import { Steps } from "@/components/sections/Steps";
 import { Packs } from "@/components/sections/Packs";
@@ -58,9 +58,10 @@ export default async function Home({ params }: Props) {
             <div className="mt-6 max-w-xl">
               <SearchBox
                 action={href(lang, "/book")}
-                places={places.map((p) => ({ id: p.id, name: p.name[lang] }))}
+                places={pickupPlaces.map((p) => ({ id: p.id, name: p.name[lang] }))}
                 labels={t.search}
                 page={code}
+                minDays={minDays}
               />
             </div>
           </div>
@@ -82,11 +83,7 @@ export default async function Home({ params }: Props) {
 
       {/* 3. Cars */}
       <Section id="cars" title={t.home.carsTitle} lead={t.home.carsLead} tone="shell">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {cars.slice(0, 6).map((car) => (
-            <CarCard key={car.slug} car={car} lang={lang} t={t} code={code} />
-          ))}
-        </div>
+        <CarList list={cars.slice(0, 6)} lang={lang} t={t} code={code} />
         {cars.length > 6 && (
           <p className="mt-8 text-center">
             <Link href={href(lang, "/cars")} className="btn-quiet">

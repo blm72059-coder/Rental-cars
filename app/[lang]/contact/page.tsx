@@ -60,6 +60,33 @@ export default async function ContactPage({ params }: Props) {
       ),
     },
     { icon: "check", label: p.hours, content: <Fill value={business.hours[lang]} label="opening hours" /> },
+    ...(business.breakdownPhone
+      ? [
+          {
+            icon: "alert" as IconName,
+            label: t.footer.breakdown,
+            content: (
+              <a href={`tel:+${business.breakdownPhone.replace(/\D/g, "")}`} data-track="phone">
+                {business.breakdownPhone}
+              </a>
+            ),
+          },
+        ]
+      : []),
+    ...(business.instagram || business.facebook
+      ? [
+          {
+            icon: "chat" as IconName,
+            label: t.footer.follow,
+            content: (
+              <span className="flex flex-wrap gap-x-5">
+                {business.instagram && <a href={business.instagram} target="_blank" rel="noopener">Instagram</a>}
+                {business.facebook && <a href={business.facebook} target="_blank" rel="noopener">Facebook</a>}
+              </span>
+            ),
+          },
+        ]
+      : []),
   ];
   return (
     <Shell lang={lang} t={t} path="/contact" code={code} waText={p.waText}>

@@ -16,11 +16,14 @@ export function businessJsonLd() {
   if (business.address)
     data.address = {
       "@type": "PostalAddress",
-      streetAddress: business.address,
+      streetAddress: business.address.replace(/,?\s*Agadir\s*\d*\s*$/i, ""),
       addressLocality: business.city,
+      postalCode: business.postalCode,
       addressCountry: business.country,
     };
   if (business.mapsUrl) data.hasMap = business.mapsUrl;
-  if (business.instagram) data.sameAs = [business.instagram];
+  if (business.geo) data.geo = { "@type": "GeoCoordinates", latitude: business.geo.lat, longitude: business.geo.lng };
+  const sameAs = [business.instagram, business.facebook, business.tiktok].filter(Boolean);
+  if (sameAs.length) data.sameAs = sameAs;
   return data;
 }

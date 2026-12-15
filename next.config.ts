@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"] },
+  // The old /automatic-suv page became /automatic.
+  async redirects() {
+    return [
+      { source: "/automatic-suv", destination: "/automatic", permanent: true },
+      { source: "/fr/automatic-suv", destination: "/fr/automatic", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

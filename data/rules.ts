@@ -1,8 +1,8 @@
 import type { Text } from "./types";
 
 // ─────────────────────────────────────────────────────────────
-//  RENTAL RULES
-//  Write each rule in English and French. null = not provided yet.
+//  RENTAL RULES (English and French)
+//  null = not provided yet: the rule is hidden from visitors.
 // ─────────────────────────────────────────────────────────────
 
 type Rule = Text | null;
@@ -15,16 +15,22 @@ export const rules: {
   cancellation: Rule;
   minimumAge: Rule;
   licence: Rule;
-  noDepositConditions: Rule;
+  documents: Rule;
   payment: Rule;
 } = {
-  insurance: null, // e.g. { en: "Basic insurance included.", fr: "Assurance de base incluse." }
+  insurance: {
+    en: "Third-party liability insurance (RC) is included.",
+    fr: "L'assurance responsabilité civile (RC) est incluse.",
+  },
+  documents: {
+    en: "Your passport and your driving licence.",
+    fr: "Votre passeport et votre permis de conduire.",
+  },
   excess: null,
   mileage: null,
   fuel: null,
   cancellation: null,
   minimumAge: null,
-  licence: null,
-  noDepositConditions: null,
+  licence: null, // years with a driving licence
   payment: null,
 };

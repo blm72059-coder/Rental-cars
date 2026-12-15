@@ -24,15 +24,8 @@ export default async function BookPage({ params }: Props) {
         <div className="mt-8">
           <BookingForm
             lang={lang}
-            t={{ categories: t.categories, pages: { book: b } }}
-            common={{
-              manual: t.common.manual,
-              automatic: t.common.automatic,
-              seats: t.common.seats,
-              photoToAdd: t.common.photoToAdd,
-              refundableDeposit: t.common.refundableDeposit,
-              pricePerDay: t.common.pricePerDay,
-            }}
+            t={{ pages: { book: b }, common: t.common }}
+            common={t.common}
             privacyHref={href(lang, "/privacy")}
             homeHref={href(lang, "/")}
           />

@@ -25,6 +25,7 @@ export type Field =
   | "returnPlace"
   | "pickupDate"
   | "returnDate"
+  | "duration"
   | "car"
   | "name"
   | "phone"
@@ -64,7 +65,12 @@ export function isValidFlight(raw: string): boolean {
 type Options = {
   /** Earliest allowed pick-up, from parseDateTime(). */
   minPickup: number;
+  /** Places where the car can be collected. */
   placeIds: string[];
+  /** Places where the car can be returned (defaults to placeIds). */
+  returnPlaceIds?: string[];
+  /** Shortest rental in days (every started 24 hours counts as a day). */
+  minDays?: number;
   carSlugs: string[];
   /** Validate only the fields of steps 1..step. */
   step?: 1 | 2 | 3;
@@ -74,11 +80,12 @@ export function validateBooking(input: BookingInput, opts: Options): Errors {
   const step = opts.step ?? 3;
   const e: Errors = {};
   if (!opts.placeIds.includes(input.pickupPlace)) e.pickupPlace = true;
-  if (!opts.placeIds.includes(input.returnPlace)) e.returnPlace = true;
+  if (!(opts.returnPlaceIds ?? opts.placeIds).includes(input.returnPlace)) e.returnPlace = true;
   const start = parseDateTime(input.pickupDate, input.pickupTime);
   const end = parseDateTime(input.returnDate, input.returnTime);
   if (start === null || start < opts.minPickup) e.pickupDate = true;
   if (end === null || (start !== null && end <= start)) e.returnDate = true;
+  else if (start !== null && opts.minDays && Math.ceil((end - start) / 86_400_000 - 1e-9) < opts.minDays) e.duration = true;
   if (step >= 2 && !opts.carSlugs.includes(input.car)) e.car = true;
   if (step >= 3) {
     const name = input.name.trim();

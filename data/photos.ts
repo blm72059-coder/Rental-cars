@@ -23,9 +23,8 @@ export const photos: Record<string, string | null> = {
   "noDeposit.hero": null,
   "noDeposit.section2": null,
 
-  "automaticSuv.hero": null,
-  "automaticSuv.section1": null,
-  "automaticSuv.section2": null,
+  "automatic.hero": null,
+  "automatic.section1": null,
 
   "about.hero": null,
 };

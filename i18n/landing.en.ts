@@ -1,4 +1,4 @@
-// English text for the landing pages: /agadir-airport, /taghazout, /no-deposit, /automatic-suv.
+// English text for the landing pages: /agadir-airport, /taghazout, /no-deposit, /automatic.
 // Each page has its own words, photos and questions.
 
 export type LandingText = {
@@ -18,7 +18,7 @@ export type LandingText = {
   waText: string;
 };
 
-const landing: Record<"airport" | "taghazout" | "noDeposit" | "automaticSuv", LandingText> = {
+const landing: Record<"airport" | "taghazout" | "noDeposit" | "automatic", LandingText> = {
   airport: {
     metaTitle: "Car hire at Agadir Airport (AGA), we meet you at arrivals | {name}",
     metaDescription:
@@ -54,12 +54,12 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automaticSuv", La
         title: "Returning the car at the airport",
         paragraphs: [
           "Tell us your return flight time. We meet you at the departures car park, check the car and you go straight to check-in.",
-          "The refundable deposit is released after the check.",
+          "If your car has a deposit, it is released after the check.",
         ],
       },
     ],
     carsTitle: "Cars for airport pick-up",
-    carsLead: "All our cars can be collected at Agadir airport. The airport delivery fee is shown in your total.",
+    carsLead: "All our cars can be collected at Agadir airport. Delivery to the airport is free.",
     faq: [
       {
         q: "What if my flight is late?",
@@ -71,7 +71,7 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automaticSuv", La
       },
       {
         q: "Is there an airport delivery fee?",
-        a: "Delivery fees are listed on this page. The fee is added to your total before you send the request, so there is no surprise.",
+        a: "No. Delivery and return at Agadir airport are free.",
       },
       {
         q: "Can I return the car at the airport?",
@@ -79,7 +79,7 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automaticSuv", La
       },
       {
         q: "Can you fit a child seat before we arrive?",
-        a: "Yes. Choose the child seat extra and tell us the age of each child. We fit the seats before you land.",
+        a: "Yes. Choose the child seat extra (50 MAD per day) and tell us the age of each child. We fit the seats before you land.",
       },
     ],
     ctaTitle: "Landing soon in Agadir?",
@@ -88,27 +88,28 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automaticSuv", La
   },
 
   taghazout: {
-    metaTitle: "Rent a car in Taghazout and Tamraght, delivered to your door | {name}",
+    metaTitle: "Rent a car in Taghazout and Tamraght, delivered free to your door | {name}",
     metaDescription:
-      "Car rental delivered to your surf camp, hostel or apartment in Taghazout and Tamraght. Surf rack available. Clear price, low or no deposit, reply on WhatsApp.",
-    eyebrow: "Taghazout · Tamraght · Aourir",
+      "Car rental delivered free to your surf camp, hostel or apartment in Taghazout and Tamraght. Surf pack with the Dacia Sandero Stepway. Clear price, reply on WhatsApp.",
+    eyebrow: "Taghazout · Tamraght",
     h1: "Rent a car in Taghazout, delivered to your door.",
-    lead: "We bring the car to your surf camp, hostel or apartment. Add a surf rack and chase the waves along the coast.",
-    heroPhoto: "Car with surfboards on the roof, parked above the bay of Taghazout",
+    lead: "We bring the car to your surf camp, hostel or apartment, free of charge. Then follow the waves along the coast.",
+    heroPhoto: "Car parked above the bay of Taghazout",
     highlights: [
-      { title: "Delivered to your door", text: "Surf camp, hostel, villa or apartment in Taghazout or Tamraght." },
-      { title: "Surf rack", text: "Roof bars and straps for your boards. Ask for it when you book." },
-      { title: "Return where you stay", text: "We collect the car at your door at the end of your trip." },
+      { title: "Free delivery", text: "To your surf camp, hostel, villa or apartment in Taghazout or Tamraght." },
+      { title: "Surf pack", text: "The Dacia Sandero Stepway, delivered where you stay." },
+      { title: "Return where you stay", text: "Choose Taghazout or Tamraght as the return place, also free." },
     ],
     sections: [
       {
         title: "The surf pack",
         paragraphs: [
-          "Most surf spots are spread along the coast. A car with a surf rack lets you check the waves and move when the wind changes.",
-          "The surf pack is simply a car with a surf rack. You pay the normal price of the rack, nothing more.",
+          "Most surf spots are spread along the coast. With a car, you can check the waves and move when the wind changes.",
+          "The surf pack is the Dacia Sandero Stepway: diesel, manual gearbox, 5 seats. We deliver it free to your door in Taghazout or Tamraght.",
+          "Travelling with boards? Tell us how many on WhatsApp before you book, and we tell you what is possible.",
         ],
-        list: ["Surf rack with straps", "Delivery to your door in Taghazout or Tamraght", "Collection at your door at the end"],
-        photo: "Two boards strapped on a roof rack, early morning in Tamraght",
+        list: ["Dacia Sandero Stepway, diesel, manual", "Free delivery in Taghazout or Tamraght", "Free return at your door"],
+        photo: "Dacia Sandero Stepway parked near the beach in Tamraght",
       },
       {
         title: "Tamraght and the coast road",
@@ -122,32 +123,32 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automaticSuv", La
         title: "Good to know before you drive",
         paragraphs: [
           "Parking in the centre of Taghazout is tight. Many camps have parking: ask yours before you arrive.",
-          "Keep the boards strapped tight and shake the sand off before you get in.",
+          "Shake the sand off before you get in. Your next surf session will thank you.",
         ],
       },
     ],
     carsTitle: "Cars for surf trips",
-    carsLead: "SUVs and compact cars take a surf rack. The delivery fee to Taghazout or Tamraght is shown in your total.",
+    carsLead: "Delivery to Taghazout and Tamraght is free. Every car shows its gearbox and fuel.",
     faq: [
       {
         q: "Can you deliver to my surf camp?",
-        a: "Yes. Choose Taghazout or Tamraght as the pick-up place and write the name of your camp in the request. You can also send a map pin on WhatsApp.",
+        a: "Yes, free of charge. Choose Taghazout or Tamraght as the pick-up place and write the name of your camp in the request. You can also send a map pin on WhatsApp.",
       },
       {
-        q: "How many boards fit on the surf rack?",
-        a: "It depends on the car and the board size. Tell us how many boards you have and we suggest the right car.",
+        q: "Which car is in the surf pack?",
+        a: "The Dacia Sandero Stepway, diesel with a manual gearbox and 5 seats. If you prefer an automatic, ask for the Dacia Logan automatic.",
+      },
+      {
+        q: "Can I bring my surfboards?",
+        a: "Tell us how many boards you have and their size on WhatsApp before you book. We tell you what is possible.",
       },
       {
         q: "Can I pick up in Taghazout and return at the airport?",
-        a: "Yes. Choose Taghazout for pick-up and Agadir Airport for return. Both delivery fees are shown in your total.",
+        a: "Yes. Choose Taghazout for pick-up and Agadir Airport for return. Both are free.",
       },
       {
         q: "Do you deliver to Imsouane?",
         a: "Ask us on WhatsApp. We will tell you if it is possible and the price before you book.",
-      },
-      {
-        q: "Is there a delivery fee for Taghazout or Tamraght?",
-        a: "Delivery fees are listed on this page and added to your total before you send the request.",
       },
     ],
     ctaTitle: "Waves are waiting.",
@@ -156,111 +157,116 @@ const landing: Record<"airport" | "taghazout" | "noDeposit" | "automaticSuv", La
   },
 
   noDeposit: {
-    metaTitle: "Car rental in Agadir with no deposit: how it works | {name}",
+    metaTitle: "Car rental in Agadir with no deposit | {name}",
     metaDescription:
-      "Rent a car in Agadir without blocking a deposit on your card. See the price of the no-deposit option, the conditions, and how it compares with a normal deposit.",
-    eyebrow: "Low deposit or no deposit",
+      "Rent a car in Agadir with no deposit: the Dacia Logan diesel, the Dacia Logan automatic and the Dacia Sandero Stepway. Nothing blocked on your card. Reply on WhatsApp.",
+    eyebrow: "No deposit",
     h1: "Rent a car in Agadir with no deposit.",
-    lead: "Keep your card free for your holiday. Choose the no-deposit option and nothing is blocked on your card.",
-    heroPhoto: "Hands receiving car keys, with a wallet and passport on the table",
+    lead: "Keep your card free for your holiday. Several of our cars come with no deposit at all.",
+    heroPhoto: "Car keys handed over in front of the HAYFA CARS garage in Agadir",
     highlights: [
-      { title: "Normal deposit", text: "Each car shows its refundable deposit. You get it back when you return the car." },
-      { title: "No-deposit option", text: "A small price per day. No money is blocked on your card." },
-      { title: "Your choice", text: "Choose the option in the booking form. The total updates straight away." },
+      { title: "No deposit", text: "On the Dacia Logan diesel, the Dacia Logan automatic and the Dacia Sandero Stepway." },
+      { title: "Nothing blocked", text: "No money is held on your card for these cars." },
+      { title: "Clear before you book", text: "Every car card shows its deposit, so you know before you send the request." },
     ],
     sections: [
       {
         title: "What is a deposit?",
         paragraphs: [
-          "A deposit is money we hold during the rental, in case of damage or a traffic fine. It is not a payment.",
-          "When you return the car and we check it together, the deposit is released.",
+          "A deposit is money a rental company holds during the rental, in case of damage or a traffic fine. It is not a payment.",
+          "With the cars on this page, we hold no deposit. Your money stays free for your holiday.",
         ],
       },
       {
-        title: "How the no-deposit option works",
+        title: "Which cars have no deposit",
+        paragraphs: ["These cars have no deposit:"],
+        list: ["Dacia Logan, diesel, manual", "Dacia Logan, petrol, automatic", "Dacia Sandero Stepway, diesel, manual"],
+      },
+      {
+        title: "Peugeot 208 and Renault Clio 5",
         paragraphs: [
-          "You add the no-deposit option when you book. Its price is added to your total for each rental day.",
-          "In exchange, we do not block a deposit at pick-up. The conditions below still apply.",
+          "For the Peugeot 208 Style and the Renault Clio 5, ask us on WhatsApp about the deposit before you book.",
         ],
-        photo: "Customer smiling as they sign a short rental contract",
       },
     ],
-    carsTitle: "Deposit for each car",
-    carsLead: "This is the refundable deposit for each car. With the no-deposit option, it becomes zero.",
+    carsTitle: "Cars with no deposit",
+    carsLead: "Price per day for each car. The price per day goes down for 7 days or more.",
     faq: [
       {
-        q: "Is the no-deposit option the same as full insurance?",
-        a: "No. It only removes the deposit at pick-up. Insurance and excess rules are explained in the conditions and on our terms page.",
+        q: "Is no deposit the same as full insurance?",
+        a: "No. It only means we hold no deposit. The insurance included is third-party liability (RC). Ask us on WhatsApp about other cover.",
       },
       {
-        q: "Can every driver choose the no-deposit option?",
-        a: "Conditions apply. Read them on this page. If you are not sure, ask us on WhatsApp before you book.",
+        q: "Which cars have no deposit?",
+        a: "The Dacia Logan diesel, the Dacia Logan automatic and the Dacia Sandero Stepway.",
       },
       {
-        q: "When do I get my normal deposit back?",
-        a: "The deposit is released after we check the car together at the end of the rental.",
+        q: "What do I need to bring?",
+        a: "Your passport and your driving licence.",
       },
       {
-        q: "Can I add the option after booking?",
-        a: "Ask us on WhatsApp before your pick-up date and we will update your booking.",
+        q: "Is the price higher without a deposit?",
+        a: "No. The price shown on each car is the same, and the deposit for these cars is zero.",
       },
     ],
     ctaTitle: "Keep your card free.",
-    ctaText: "Choose the no-deposit option in the booking form and see the total straight away.",
-    waText: "Hello, I am interested in the no-deposit option.",
+    ctaText: "Choose a car with no deposit and see the total straight away.",
+    waText: "Hello, I would like a car with no deposit.",
   },
 
-  automaticSuv: {
-    metaTitle: "Automatic cars and SUVs for hire in Agadir | {name}",
+  automatic: {
+    metaTitle: "Automatic car hire in Agadir: Dacia Logan automatic | {name}",
     metaDescription:
-      "Rent an automatic car or an SUV in Agadir. Easy to drive if you are used to an automatic, more space for families, boards and mountain roads. Clear price.",
-    eyebrow: "Automatic · SUV",
-    h1: "Automatic cars and SUVs in Agadir.",
-    lead: "Used to an automatic at home? Travelling with family, boards or big bags? These cars make the trip easier.",
-    heroPhoto: "SUV on a winding road through the hills near Paradise Valley",
+      "Rent an automatic car in Agadir: the Dacia Logan automatic, petrol, 5 seats, no deposit. Free delivery to Agadir airport, Taghazout and Tamraght. Clear price.",
+    eyebrow: "Automatic gearbox",
+    h1: "Automatic car hire in Agadir.",
+    lead: "Used to an automatic? Our Dacia Logan automatic is easy to drive in town traffic and on the coast road.",
+    heroPhoto: "Dacia Logan automatic parked on a street in Agadir",
     highlights: [
-      { title: "Automatic gearbox", text: "No clutch. Easier in town traffic and on hills." },
-      { title: "SUV space", text: "Room for the family, suitcases and surfboards." },
-      { title: "Book early", text: "We have fewer automatics. Send your request as soon as you know your dates." },
+      { title: "Automatic gearbox", text: "Dacia Logan, petrol, automatic, 5 seats." },
+      { title: "No deposit", text: "Nothing is blocked on your card for this car." },
+      { title: "Free delivery", text: "To Agadir airport, Agadir city, Taghazout and Tamraght." },
     ],
     sections: [
       {
+        title: "Our automatic car",
+        paragraphs: [
+          "Our automatic car is the Dacia Logan petrol automatic. It has 5 seats.",
+          "Be careful: we also rent a Dacia Logan with a diesel engine and a manual gearbox. In the booking form, choose the one with the \"Automatic\" label.",
+        ],
+        photo: "Dacia Logan automatic, front three-quarter view",
+      },
+      {
         title: "Why choose an automatic",
         paragraphs: [
-          "In Morocco you drive on the right. If you come from the UK, that is already a lot to think about. An automatic removes the gear stick from the list.",
-          "Agadir has busy roundabouts and the mountain roads have steep climbs. An automatic keeps both simple.",
+          "If you drive an automatic at home, you can focus on the road, the roundabouts and the traffic, not on the gears.",
+          "Driving in Agadir means busy roundabouts in town. An automatic makes stop-and-go traffic easier.",
         ],
-        photo: "Automatic gear selector inside one of our cars",
-      },
-      {
-        title: "Why choose an SUV",
-        paragraphs: [
-          "An SUV sits higher and has more space. It suits families, groups with boards, and trips inland.",
-          "Popular day trips: Paradise Valley in the hills, the argan country towards Taroudant, and the coast north to Imsouane and Essaouira.",
-        ],
-        list: ["More boot space", "Higher seat for a better view of the road", "Comfortable on long drives"],
-        photo: "SUV boot open with suitcases and a child seat",
       },
     ],
-    carsTitle: "Automatic cars and SUVs",
-    carsLead: "Prices per day and refundable deposit for each car.",
+    carsTitle: "Automatic cars",
+    carsLead: "Price per day and deposit. The price per day goes down for 7 days or more.",
     faq: [
       {
-        q: "Are automatics more expensive?",
-        a: "Each car shows its own price per day. You see the full total before you send the request.",
+        q: "How do I know I get the automatic?",
+        a: "Choose the Dacia Logan with the \"Automatic\" label. Your booking is confirmed only when we reply, and we confirm the exact car in our message.",
       },
       {
-        q: "Is an SUV needed for Paradise Valley?",
-        a: "The road to Paradise Valley is paved. An SUV gives more comfort and space, but it is not required. Ask us on WhatsApp if you plan a special route.",
+        q: "Is the automatic Logan petrol or diesel?",
+        a: "Petrol. Our other Logan is diesel with a manual gearbox.",
       },
       {
-        q: "Can I be sure to get an automatic?",
-        a: "Your booking is confirmed only when we reply. We confirm the exact car in our message.",
+        q: "Can I collect the automatic at the airport?",
+        a: "Yes. Choose Agadir Airport as the pick-up place. Delivery to the airport is free.",
+      },
+      {
+        q: "Is there a deposit?",
+        a: "No. The Dacia Logan automatic has no deposit.",
       },
     ],
     ctaTitle: "Prefer an automatic?",
     ctaText: "Send your dates early. We reply on WhatsApp and confirm the car.",
-    waText: "Hello, I would like an automatic car or an SUV.",
+    waText: "Hello, I would like the Dacia Logan automatic.",
   },
 };
 

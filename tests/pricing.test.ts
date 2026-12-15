@@ -34,10 +34,12 @@ test("total = days x price + extras + delivery; deposit apart", () => {
   assert.equal(q.complete, true);
 });
 
-test("no-deposit option sets the deposit to 0", () => {
-  const q = quote({ pricePerDay: 25, deposit: 400, days: 2, extras: [], pickupFee: 0, returnFee: 0, noDeposit: true });
+test("no-deposit supplement sets the deposit to 0 and adds its price per day", () => {
+  const q = quote({ pricePerDay: 25, deposit: 400, days: 2, extras: [], pickupFee: 0, returnFee: 0, noDeposit: true, noDepositPerDay: 5 });
   assert.equal(q.deposit, 0);
-  assert.equal(q.total, 50);
+  assert.equal(q.total, 60);
+  const unknown = quote({ pricePerDay: 25, deposit: 400, days: 2, extras: [], pickupFee: 0, returnFee: 0, noDeposit: true, noDepositPerDay: null });
+  assert.equal(unknown.total, null);
 });
 
 test("a missing price makes the total unknown, never a wrong number", () => {

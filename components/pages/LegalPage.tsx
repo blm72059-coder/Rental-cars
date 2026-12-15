@@ -1,5 +1,6 @@
 import { getDict, type Locale } from "@/lib/i18n";
 import { fillAll } from "@/lib/rules";
+import { complete } from "@/lib/missing";
 import { Shell } from "@/components/layout/Shell";
 import { Marked } from "@/components/ui/ToAdd";
 import { Icon } from "@/components/ui/Icon";
@@ -17,18 +18,21 @@ export function LegalPage({ id, lang }: { id: LegalId; lang: Locale }) {
           <Icon name="alert" className="mt-0.5 h-6 w-6 shrink-0 text-clay" />
           {t.pages.legal.draft}
         </p>
-        {doc.sections.map((s) => (
+        {doc.sections
+          .map((s) => ({ ...s, paragraphs: complete(s.paragraphs.map((p) => fillAll(p, lang)), (p) => p) }))
+          .filter((s) => s.paragraphs.length > 0)
+          .map((s) => (
           <section key={s.title} className="mt-10">
             <h2 className="text-2xl">{s.title}</h2>
             <div className="mt-3 space-y-3">
               {s.paragraphs.map((para) => (
                 <p key={para}>
-                  <Marked text={fillAll(para, lang)} />
+                  <Marked text={para} />
                 </p>
               ))}
             </div>
           </section>
-        ))}
+          ))}
       </article>
     </Shell>
   );

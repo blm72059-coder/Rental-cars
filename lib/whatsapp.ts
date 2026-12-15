@@ -6,7 +6,7 @@ export const pageCodes = {
   airport: "AIRPORT",
   taghazout: "TGZ",
   noDeposit: "NODEP",
-  automaticSuv: "AUTO",
+  automatic: "AUTO",
   cars: "CARS",
   car: "CAR",
   book: "BOOK",

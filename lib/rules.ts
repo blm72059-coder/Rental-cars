@@ -25,7 +25,9 @@ export function fillAll(text: string, lang: Locale): string {
     operator: business.legalOperator ?? business.name,
     address: business.address,
     email: business.email,
+    ice: business.ice,
+    rc: business.rc,
   };
-  const withBusiness = text.replace(/\{(businessName|licenceNumber|operator|address|email)\}/g, (_, k: string) => b[k] ?? `[TO ADD: ${k}]`);
+  const withBusiness = text.replace(/\{(businessName|licenceNumber|operator|address|email|ice|rc)\}/g, (_, k: string) => b[k] ?? `[TO ADD: ${k}]`);
   return fillRules(withBusiness, lang);
 }

@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { business } from "@/data/business";
 import en from "@/i18n/en";
-import { bookingText, carSlugs, newRef, placeIds, quoteFor, type BookingRecord } from "@/lib/booking";
+import { bookingText, carSlugs, minDays, newRef, placeIds, quoteFor, returnPlaceIds, type BookingRecord } from "@/lib/booking";
 import { validateBooking, type BookingInput, type Field } from "@/lib/validate";
 import { rateLimited, sendEmail, sendWhatsAppAlert, verifyTurnstile } from "@/lib/server/notify";
 
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
 
   const input = clean((body.input ?? {}) as Record<string, unknown>);
   // 36 hours of tolerance: the visitor's clock and time zone may differ from the server's.
-  const errors = validateBooking(input, { minPickup: Date.now() - 36 * 3600 * 1000, placeIds, carSlugs });
+  const errors = validateBooking(input, { minPickup: Date.now() - 36 * 3600 * 1000, placeIds, returnPlaceIds, carSlugs, minDays });
   const fields = Object.keys(errors) as Field[];
   if (fields.length) return NextResponse.json({ ok: false, error: "validation", fields }, { status: 400 });
 

@@ -9,6 +9,7 @@ export function navItems(lang: Locale, t: Dict) {
     { href: href(lang, "/cars"), label: t.nav.cars },
     { href: href(lang, "/agadir-airport"), label: t.nav.airport },
     { href: href(lang, "/taghazout"), label: t.nav.taghazout },
+    { href: href(lang, "/automatic"), label: t.nav.automatic },
     { href: href(lang, "/no-deposit"), label: t.nav.noDeposit },
     { href: href(lang, "/faq"), label: t.nav.faq },
     { href: href(lang, "/contact"), label: t.nav.contact },

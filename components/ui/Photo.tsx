@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { showMissing } from "@/lib/missing";
 
 type Props = {
   src: string | null;
@@ -10,13 +11,26 @@ type Props = {
   sizes?: string;
   priority?: boolean;
   className?: string;
+  /** Shown on the plain panel visitors see while the photo is missing, e.g. the car model. */
+  panelLabel?: string;
 };
 
-export function Photo({ src, alt, placeholder, placeholderTitle, ratio = "4/3", sizes = "100vw", priority, className = "" }: Props) {
+export function Photo({ src, alt, placeholder, placeholderTitle, ratio = "4/3", sizes = "100vw", priority, className = "", panelLabel }: Props) {
   if (src) {
     return (
       <div className={`relative overflow-hidden ${className}`} style={{ aspectRatio: ratio }}>
         <Image src={src} alt={alt} fill sizes={sizes} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} className="object-cover" />
+      </div>
+    );
+  }
+  // Visitors: a calm decorative panel, never a fake or borrowed photo.
+  if (!showMissing) {
+    return (
+      <div aria-hidden="true" className={`photo-ph relative flex items-center justify-center overflow-hidden ${className}`} style={{ aspectRatio: ratio }}>
+        <svg viewBox="0 0 120 40" className="absolute inset-x-0 bottom-0 w-full text-shell/50" preserveAspectRatio="none">
+          <path fill="currentColor" d="M0 22c10 0 10-6 20-6s10 6 20 6 10-6 20-6 10 6 20 6 10-6 20-6 10 6 20 6v18H0Z" />
+        </svg>
+        {panelLabel && <span className="relative px-6 text-center font-display text-2xl font-semibold text-ink/70">{panelLabel}</span>}
       </div>
     );
   }

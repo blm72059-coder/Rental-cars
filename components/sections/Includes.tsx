@@ -2,6 +2,7 @@ import type { Dict, Locale } from "@/lib/i18n";
 import { ruleText } from "@/lib/rules";
 import { Icon } from "@/components/ui/Icon";
 import { Fill } from "@/components/ui/ToAdd";
+import { complete } from "@/lib/missing";
 
 export function Includes({ lang, t }: { lang: Locale; t: Dict }) {
   const L = t.home.includes;
@@ -15,7 +16,7 @@ export function Includes({ lang, t }: { lang: Locale; t: Dict }) {
   ];
   return (
     <dl className="grid gap-x-8 gap-y-5 md:grid-cols-2">
-      {rows.map((r) => (
+      {complete(rows, (r) => r.value).map((r) => (
         <div key={r.key} className="border-b border-ink/10 pb-5">
           <dt className="flex items-center gap-3 font-bold">
             <Icon name="check" className="h-6 w-6 shrink-0 text-argan" />

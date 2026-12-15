@@ -60,3 +60,18 @@ test("contact fields are only checked on step 3", () => {
   const e3 = validateBooking({ ...base, name: "", phone: "", email: "" }, opts);
   assert.ok(e3.name && e3.phone && e3.email);
 });
+
+test("minimum rental length (3 days)", () => {
+  const o = { ...opts, minDays: 3 };
+  assert.equal(validateBooking({ ...base, returnDate: "2027-03-13", returnTime: "10:00" }, o).duration, undefined, "exactly 3 days is fine");
+  assert.ok(validateBooking({ ...base, returnDate: "2027-03-12", returnTime: "10:00" }, o).duration, "2 days is too short");
+  assert.equal(validateBooking({ ...base, returnDate: "2027-03-13", returnTime: "09:30" }, o).duration, undefined, "2 days 23.5 hours is billed as 3 days");
+  assert.ok(validateBooking({ ...base, returnDate: "2027-03-12", returnTime: "09:00" }, o).duration, "1 day 23 hours is billed as 2 days");
+  assert.equal(validateBooking({ ...base, returnDate: "2027-03-13", returnTime: "11:00" }, o).duration, undefined);
+});
+
+test("return-only places (one-way) are refused for pick-up", () => {
+  const o = { ...opts, returnPlaceIds: ["airport", "taghazout", "marrakech"] };
+  assert.equal(validateBooking({ ...base, returnPlace: "marrakech" }, o).returnPlace, undefined);
+  assert.ok(validateBooking({ ...base, pickupPlace: "marrakech" }, o).pickupPlace);
+});
