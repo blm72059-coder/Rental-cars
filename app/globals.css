@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #12303a;
+  --color-ink-soft: #3d5761;
+  --color-atlantic: #0e5e6f;
+  --color-atlantic-dark: #0a4552;
+  --color-foam: #e3efee;
+  --color-sand: #f6efe4;
+  --color-sand-deep: #ecdfcb;
+  --color-shell: #fffdf8;
+  --color-clay: #b44a24;
+  --color-clay-dark: #923a1a;
+  --color-argan: #5e6b3a;
+  --color-todo: #fff1b8;
+  --color-error: #a3261b;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-atkinson), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(18 48 58 / 0.06), 0 8px 24px -12px rgb(18 48 58 / 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-sand text-ink font-sans antialiased;
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    line-height: 1.15;
+    text-wrap: balance;
+    font-variation-settings: "SOFT" 60, "WONK" 0;
+  }
+  p { text-wrap: pretty; }
+  a { @apply text-atlantic underline underline-offset-3 decoration-1; }
+  a:hover { @apply text-atlantic-dark decoration-2; }
+
+  :focus-visible {
+    outline: 3px solid var(--color-atlantic);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible { outline-color: #fff; }
+
+  ::selection { background: var(--color-foam); }
+}
+
+@layer components {
+  /* The ONLY booking button style. Do not use for anything else. */
+  .btn-book {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-clay px-6 font-bold text-white no-underline shadow-soft transition-colors;
+    min-height: 3rem;
+    font-size: 1.0625rem;
+  }
+  .btn-book:hover { @apply bg-clay-dark text-white; }
+
+  /* Secondary actions: WhatsApp, call, more info */
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-atlantic bg-shell px-5 font-bold text-atlantic no-underline transition-colors;
+    min-height: 3rem;
+  }
+  .btn-quiet:hover { @apply bg-foam text-atlantic-dark; }
+
+  .card { @apply rounded-[var(--radius-card)] bg-shell shadow-soft; }
+
+  .todo {
+    @apply rounded-md border border-dashed border-ink/50 bg-todo px-1.5 py-0.5 font-mono text-[0.85em] text-ink;
+    font-weight: 700;
+  }
+
+  .eyebrow { @apply text-sm font-bold uppercase tracking-[0.12em] text-argan; }
+
+  .field-label { @apply mb-1.5 block font-bold; }
+  .field {
+    @apply block w-full rounded-xl border-2 border-ink/25 bg-white px-3.5 text-ink;
+    min-height: 3rem;
+    font-size: 1.0625rem;
+  }
+  .field:focus-visible { @apply border-atlantic; outline-offset: 1px; }
+  .field[aria-invalid="true"] { @apply border-error; }
+  .field-error { @apply mt-1.5 flex gap-1.5 text-[0.95rem] font-bold text-error; }
+}
+
+/* Soft wave divider between sections */
+.wave-top { position: relative; }
+.wave-top::before {
+  content: "";
+  position: absolute;
+  inset: -23px 0 auto 0;
+  height: 24px;
+  background: inherit;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V14C20 4 40 4 60 12s40 10 60 0v12z'/%3E%3C/svg%3E") 0 0 / 240px 24px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V14C20 4 40 4 60 12s40 10 60 0v12z'/%3E%3C/svg%3E") 0 0 / 240px 24px repeat-x;
+}
+
+/* Placeholder photo: sea-and-sand stripes, clearly labelled */
+.photo-ph {
+  background:
+    radial-gradient(120% 80% at 80% 0%, rgb(255 255 255 / 0.55), transparent 60%),
+    linear-gradient(180deg, #bcd9d6 0%, #9cc6c4 45%, #e9dcc4 46%, #dccaa8 100%);
+}
+
+/* Subtle reveal; disabled for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .lift:hover { transform: translateY(-3px); }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Leave room for the mobile booking bar so it never covers content */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+}
