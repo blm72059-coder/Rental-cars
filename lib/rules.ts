@@ -1,3 +1,4 @@
+import { business } from "@/data/business";
 import { rules } from "@/data/rules";
 import type { Locale } from "./i18n";
 
@@ -13,4 +14,18 @@ export function fillRules(text: string, lang: Locale): string {
     if (key in rules) return ruleText(key as RuleKey, lang) ?? `[TO ADD: ${key}]`;
     return match;
   });
+}
+
+
+/** Fill business tokens ({businessName}, {licenceNumber}, ...) then rule tokens. */
+export function fillAll(text: string, lang: Locale): string {
+  const b: Record<string, string | null> = {
+    businessName: business.name,
+    licenceNumber: business.licenceNumber,
+    operator: business.legalOperator ?? business.name,
+    address: business.address,
+    email: business.email,
+  };
+  const withBusiness = text.replace(/\{(businessName|licenceNumber|operator|address|email)\}/g, (_, k: string) => b[k] ?? `[TO ADD: ${k}]`);
+  return fillRules(withBusiness, lang);
 }

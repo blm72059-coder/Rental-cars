@@ -2,7 +2,8 @@ import type { Place } from "./types";
 
 // ─────────────────────────────────────────────────────────────
 //  PICK-UP AND RETURN PLACES
-//  `fee` is charged once per rental. Use 0 for free. null = not set yet.
+//  `fee` is charged for each trip: once for pick-up at this place, and once
+//  for return at this place (see `chargeReturnFee` below). 0 = free, null = not set yet.
 //  `code` is added to WhatsApp messages so you know where it came from.
 // ─────────────────────────────────────────────────────────────
 
@@ -13,3 +14,7 @@ export const places: Place[] = [
   { id: "tamraght", name: { en: "Tamraght", fr: "Tamraght" }, fee: null, code: "TMR" },
   { id: "office", name: { en: "Our office", fr: "Notre agence" }, fee: null, code: "OFC" },
 ];
+
+// true: the return fee is charged too (pick-up fee + return fee).
+// false: only the pick-up place fee is charged.
+export const chargeReturnFee = true;

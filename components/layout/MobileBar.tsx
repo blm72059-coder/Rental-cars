@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { href, type Dict, type Locale } from "@/lib/i18n";
+import type { Dict, Locale } from "@/lib/i18n";
+import { bookUrl } from "@/lib/links";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Icon } from "@/components/ui/Icon";
 
 /** Always-visible bottom bar on phones. Body has bottom padding so it never hides content. */
-export function MobileBar({ lang, t, code, bookHref }: { lang: Locale; t: Dict; code: string; bookHref?: string }) {
+export function MobileBar({ lang, t, code, waText, place }: { lang: Locale; t: Dict; code: string; waText?: string; place?: string }) {
   return (
     <nav
       aria-label={t.mobileBar.label}
@@ -12,11 +13,11 @@ export function MobileBar({ lang, t, code, bookHref }: { lang: Locale; t: Dict; 
       style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}
     >
       <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
-        <Link href={bookHref ?? href(lang, "/book")} className="btn-book w-full">
+        <Link href={bookUrl(lang, code, { place })} className="btn-book w-full">
           {t.common.book}
         </Link>
         <a
-          href={whatsappUrl(t.common.waHello, code)}
+          href={whatsappUrl(waText ?? t.common.waHello, code)}
           target="_blank"
           rel="noopener"
           data-track="whatsapp"

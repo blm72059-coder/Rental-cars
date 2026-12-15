@@ -1,25 +1,26 @@
 import Link from "next/link";
 import { packs } from "@/data/packs";
 import { extras } from "@/data/extras";
-import { href, type Dict, type Locale } from "@/lib/i18n";
+import type { Dict, Locale } from "@/lib/i18n";
 import { money } from "@/lib/format";
+import { bookUrl } from "@/lib/links";
 import { Photo } from "@/components/ui/Photo";
+import { photo } from "@/data/photos";
 import { Icon } from "@/components/ui/Icon";
 import { ToAdd } from "@/components/ui/ToAdd";
 
-export function Packs({ lang, t, only }: { lang: Locale; t: Dict; only?: string[] }) {
+export function Packs({ lang, t, code, only }: { lang: Locale; t: Dict; code: string; only?: string[] }) {
   const list = only ? packs.filter((p) => only.includes(p.id)) : packs;
   return (
     <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
       {list.map((p) => {
         const text = t.home.packs[p.id];
         const items = p.extras.map((id) => extras.find((e) => e.id === id)).filter((e) => !!e);
-        const query = new URLSearchParams({ pack: p.id, place: p.place }).toString();
         return (
           <li key={p.id} className="card flex w-[82%] shrink-0 snap-start flex-col overflow-hidden min-[480px]:w-[60%] md:w-auto">
             <Photo
-              src={null}
-              alt=""
+              src={photo(`pack.${p.id}`)}
+              alt={text.photo}
               placeholder={text.photo}
               placeholderTitle={t.common.photoToAdd}
               ratio="3/2"
@@ -41,7 +42,7 @@ export function Packs({ lang, t, only }: { lang: Locale; t: Dict; only?: string[
                 ))}
               </ul>
               <div className="mt-5 flex flex-1 items-end">
-                <Link href={`${href(lang, "/book")}?${query}`} className="btn-book w-full">
+                <Link href={bookUrl(lang, code, { pack: p.id, place: p.place })} className="btn-book w-full">
                   {t.home.packCta}
                 </Link>
               </div>

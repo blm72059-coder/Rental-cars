@@ -34,9 +34,9 @@
   }
   h1, h2, h3 {
     @apply font-display text-ink;
+    font-weight: 600;
     line-height: 1.15;
     text-wrap: balance;
-    font-variation-settings: "SOFT" 60, "WONK" 0;
   }
   p { text-wrap: pretty; }
   a { @apply text-atlantic underline underline-offset-3 decoration-1; }

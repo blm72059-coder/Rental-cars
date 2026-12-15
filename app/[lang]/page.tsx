@@ -19,6 +19,7 @@ import { Reviews } from "@/components/sections/Reviews";
 import { Faq, faqJsonLd } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Photo } from "@/components/ui/Photo";
+import { photo } from "@/data/photos";
 import { JsonLd } from "@/components/ui/JsonLd";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -64,8 +65,8 @@ export default async function Home({ params }: Props) {
             </div>
           </div>
           <Photo
-            src={null}
-            alt=""
+            src={photo("home.hero")}
+            alt={t.home.heroPhoto}
             placeholder={t.home.heroPhoto}
             placeholderTitle={t.common.photoToAdd}
             ratio="4/3"
@@ -83,7 +84,7 @@ export default async function Home({ params }: Props) {
       <Section id="cars" title={t.home.carsTitle} lead={t.home.carsLead} tone="shell">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cars.slice(0, 6).map((car) => (
-            <CarCard key={car.slug} car={car} lang={lang} t={t} />
+            <CarCard key={car.slug} car={car} lang={lang} t={t} code={code} />
           ))}
         </div>
         {cars.length > 6 && (
@@ -102,7 +103,7 @@ export default async function Home({ params }: Props) {
 
       {/* 5. Packs */}
       <Section id="packs" title={t.home.packsTitle} lead={t.home.packsLead} tone="foam">
-        <Packs lang={lang} t={t} />
+        <Packs lang={lang} t={t} code={code} />
       </Section>
 
       {/* 6. What the price includes */}

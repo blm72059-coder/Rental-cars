@@ -12,11 +12,16 @@ type Props = {
   path: string;
   /** Short page code added to WhatsApp messages, e.g. "TGZ". */
   code: string;
-  bookHref?: string;
+  /** WhatsApp text for this page. */
+  waText?: string;
+  /** Pick-up place pre-selected by this page's Book buttons. */
+  place?: string;
+  /** The booking page has its own bottom bar. */
+  hideMobileBar?: boolean;
   children: ReactNode;
 };
 
-export function Shell({ lang, t, path, code, bookHref, children }: Props) {
+export function Shell({ lang, t, path, code, waText, place, hideMobileBar, children }: Props) {
   return (
     <div data-page={code}>
       <a
@@ -25,12 +30,12 @@ export function Shell({ lang, t, path, code, bookHref, children }: Props) {
       >
         {t.common.skip}
       </a>
-      <Header lang={lang} t={t} path={path} />
+      <Header lang={lang} t={t} path={path} code={code} />
       <main id="main" tabIndex={-1} className="focus:outline-none">
         {children}
       </main>
-      <Footer lang={lang} t={t} code={code} />
-      <MobileBar lang={lang} t={t} code={code} bookHref={bookHref} />
+      <Footer lang={lang} t={t} code={code} waText={waText} />
+      {!hideMobileBar && <MobileBar lang={lang} t={t} code={code} waText={waText} place={place} />}
       <Consent labels={t.consent} cookiesHref={href(lang, "/cookies")} />
     </div>
   );

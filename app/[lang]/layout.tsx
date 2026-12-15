@@ -9,8 +9,8 @@ import { consentDefaultScript } from "@/components/tracking/Consent";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
+  weight: ["400", "600"],
   variable: "--font-fraunces",
-  axes: ["SOFT", "opsz"],
   display: "swap",
 });
 const atkinson = Atkinson_Hyperlegible({

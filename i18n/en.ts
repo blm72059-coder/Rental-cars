@@ -1,6 +1,9 @@
 // English text for the whole site.
 // Keep the same keys in fr.ts. Words in {curly braces} are filled in automatically.
 
+import landing from "./landing.en";
+import pages from "./pages.en";
+
 const en = {
   meta: {
     homeTitle: "Car hire in Agadir, airport and Taghazout delivery | {name}",
@@ -175,6 +178,8 @@ const en = {
   mobileBar: {
     label: "Quick actions",
   },
+  landing,
+  pages,
 };
 
 export default en;

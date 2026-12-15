@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { href, type Dict, type Locale } from "@/lib/i18n";
+import type { Dict, Locale } from "@/lib/i18n";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { bookUrl } from "@/lib/links";
 import { Icon } from "@/components/ui/Icon";
 
-export function FinalCta({ lang, t, code, title, text }: { lang: Locale; t: Dict; code: string; title?: string; text?: string }) {
+export function FinalCta({ lang, t, code, title, text, waText, place }: { lang: Locale; t: Dict; code: string; title?: string; text?: string; waText?: string; place?: string }) {
   return (
     <section aria-labelledby="cta-title" className="mx-auto max-w-6xl px-4 md:px-6">
       <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-6 py-12 text-center text-white md:px-12 md:py-16">
@@ -16,10 +17,10 @@ export function FinalCta({ lang, t, code, title, text }: { lang: Locale; t: Dict
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-lg text-white/90">{text ?? t.home.ctaText}</p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href={href(lang, "/book")} className="btn-book">
+            <Link href={bookUrl(lang, code, { place })} className="btn-book">
               {t.common.requestBooking}
             </Link>
-            <a href={whatsappUrl(t.common.waHello, code)} target="_blank" rel="noopener" data-track="whatsapp" className="btn-quiet">
+            <a href={whatsappUrl(waText ?? t.common.waHello, code)} target="_blank" rel="noopener" data-track="whatsapp" className="btn-quiet">
               <Icon name="whatsapp" className="h-5 w-5" />
               {t.common.whatsappLong}
             </a>

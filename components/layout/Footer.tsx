@@ -6,20 +6,20 @@ import { Fill } from "@/components/ui/ToAdd";
 import { Logo, navItems } from "./Header";
 import { CookieSettingsButton } from "@/components/tracking/CookieSettingsButton";
 
-export function Footer({ lang, t, code }: { lang: Locale; t: Dict; code: string }) {
+export function Footer({ lang, t, code, waText }: { lang: Locale; t: Dict; code: string; waText?: string }) {
   const tel = phoneHref();
   return (
     <footer className="on-dark mt-24 bg-atlantic-dark text-white [&_a]:text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3 md:px-6">
         <div>
-          <div className="rounded-xl bg-sand px-3 py-2 inline-block"><Logo lang={lang} /></div>
+          <div className="inline-block rounded-xl bg-sand px-3 py-2 [&_a]:!text-ink"><Logo lang={lang} /></div>
           <p className="mt-4 max-w-xs text-white/90">{t.footer.tagline}</p>
         </div>
         <div>
           <h2 className="font-sans text-base font-bold uppercase tracking-wider text-white">{t.footer.contact}</h2>
           <ul className="mt-3 space-y-2">
             <li>
-              <a href={whatsappUrl(t.common.waHello, code)} target="_blank" rel="noopener" data-track="whatsapp">
+              <a href={whatsappUrl(waText ?? t.common.waHello, code)} target="_blank" rel="noopener" data-track="whatsapp">
                 WhatsApp: <Fill value={business.phoneDisplay ?? business.whatsapp} label="WhatsApp number" />
               </a>
             </li>

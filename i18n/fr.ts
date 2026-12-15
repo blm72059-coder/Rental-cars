@@ -1,5 +1,8 @@
 // Textes en français. Gardez les mêmes clés que dans en.ts.
 import type en from "./en";
+import landing from "./landing.fr";
+import pages from "./pages.fr";
+
 
 const fr: typeof en = {
   meta: {
@@ -175,6 +178,8 @@ const fr: typeof en = {
   mobileBar: {
     label: "Actions rapides",
   },
+  landing,
+  pages,
 };
 
 export default fr;

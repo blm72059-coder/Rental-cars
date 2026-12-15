@@ -16,14 +16,14 @@ export function Includes({ lang, t }: { lang: Locale; t: Dict }) {
   return (
     <dl className="grid gap-x-8 gap-y-5 md:grid-cols-2">
       {rows.map((r) => (
-        <div key={r.key} className="flex gap-3 border-b border-ink/10 pb-5">
-          <Icon name="check" className="mt-1 h-6 w-6 shrink-0 text-argan" />
-          <div>
-            <dt className="font-bold">{r.label}</dt>
-            <dd className="mt-0.5 text-ink-soft">
-              <Fill value={r.value} label={r.key} />
-            </dd>
-          </div>
+        <div key={r.key} className="border-b border-ink/10 pb-5">
+          <dt className="flex items-center gap-3 font-bold">
+            <Icon name="check" className="h-6 w-6 shrink-0 text-argan" />
+            {r.label}
+          </dt>
+          <dd className="mt-0.5 pl-9 text-ink-soft">
+            <Fill value={r.value} label={r.key} />
+          </dd>
         </div>
       ))}
     </dl>

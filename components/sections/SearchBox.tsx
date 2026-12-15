@@ -3,7 +3,6 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
-import { track } from "@/lib/track";
 
 type Labels = {
   title: string;
@@ -55,8 +54,7 @@ export function SearchBox({ action, places, defaultPlace = "", labels, page }: P
       document.getElementById(`${id}-${first}`)?.focus();
       return;
     }
-    track("start_booking", { page });
-    router.push(`${action}?${new URLSearchParams({ place, from, to }).toString()}`);
+    router.push(`${action}?${new URLSearchParams({ place, from, to, src: page }).toString()}`);
   }
 
   const err = (k: keyof typeof errors) =>
@@ -72,6 +70,7 @@ export function SearchBox({ action, places, defaultPlace = "", labels, page }: P
       <h2 id={`${id}-title`} className="sr-only">
         {labels.title}
       </h2>
+      <input type="hidden" name="src" value={page} />
       <div className="grid grid-cols-2 gap-x-3 gap-y-4">
         <div className="col-span-2">
           <label htmlFor={`${id}-place`} className="field-label">

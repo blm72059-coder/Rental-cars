@@ -2,6 +2,7 @@ import Link from "next/link";
 import { href, type Dict, type Locale } from "@/lib/i18n";
 import { siteName } from "@/lib/format";
 import { MobileMenu } from "./MobileMenu";
+import { bookUrl } from "@/lib/links";
 
 export function navItems(lang: Locale, t: Dict) {
   return [
@@ -28,7 +29,7 @@ export function Logo({ lang }: { lang: Locale }) {
   );
 }
 
-export function Header({ lang, t, path }: { lang: Locale; t: Dict; path: string }) {
+export function Header({ lang, t, path, code }: { lang: Locale; t: Dict; path: string; code: string }) {
   const other: Locale = lang === "en" ? "fr" : "en";
   const items = navItems(lang, t);
   return (
@@ -60,7 +61,7 @@ export function Header({ lang, t, path }: { lang: Locale; t: Dict; path: string 
           >
             {other.toUpperCase()}
           </Link>
-          <Link href={href(lang, "/book")} className="btn-book hidden !min-h-11 !px-5 md:inline-flex">
+          <Link href={bookUrl(lang, code)} className="btn-book hidden !min-h-11 !px-5 md:inline-flex">
             {t.common.book}
           </Link>
           <MobileMenu items={items} labels={{ menu: t.common.menu, close: t.common.close, nav: t.common.mainNav }} />

@@ -16,7 +16,7 @@ export function Photo({ src, alt, placeholder, placeholderTitle, ratio = "4/3", 
   if (src) {
     return (
       <div className={`relative overflow-hidden ${className}`} style={{ aspectRatio: ratio }}>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={src} alt={alt} fill sizes={sizes} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} className="object-cover" />
       </div>
     );
   }
