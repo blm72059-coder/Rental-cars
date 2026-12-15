@@ -7,7 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const photos: Record<string, string | null> = {
-  "home.hero": null,
+  "home.hero": "/photos/taghazout-road-car.jpg",
 
   "pack.surf": null,
   "pack.family": null,

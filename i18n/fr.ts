@@ -79,7 +79,7 @@ const fr: typeof en = {
     eyebrow: "Agadir · Taghazout · Tamraght",
     h1: "Votre voiture vous attend à l'aéroport d'Agadir ou devant chez vous.",
     lead: "Choisissez vos dates, voyez le prix final et envoyez une demande en une minute. Nous répondons sur WhatsApp.",
-    heroPhoto: "Voiture sur la route côtière près de Taghazout, l'océan à gauche",
+    heroPhoto: "Voiture grise sur la route de la côte au-dessus de l'océan près de Taghazout, avec un village sur la colline",
     promisesTitle: "Pourquoi louer chez nous",
     promises: [
       { title: "Prix final", text: "Le prix affiché est le prix payé. Aucun frais surprise au comptoir." },

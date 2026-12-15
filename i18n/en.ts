@@ -79,7 +79,7 @@ const en = {
     eyebrow: "Agadir · Taghazout · Tamraght",
     h1: "Your car is waiting at Agadir airport or at your door.",
     lead: "Pick your dates, see the final price, and send a request in one minute. We reply on WhatsApp.",
-    heroPhoto: "Car on the coast road near Taghazout, ocean on the left",
+    heroPhoto: "Grey car on the coast road above the ocean near Taghazout, with a village on the hill behind",
     promisesTitle: "Why people rent with us",
     promises: [
       { title: "Final price", text: "The price you see is the price you pay. No surprise fees at the desk." },
