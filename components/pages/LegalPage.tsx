@@ -14,8 +14,8 @@ export function LegalPage({ id, lang }: { id: LegalId; lang: Locale }) {
     <Shell lang={lang} t={t} path={`/${id}`} code="LEGAL">
       <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 md:px-6 md:pt-12">
         <h1 className="text-4xl font-semibold md:text-5xl">{doc.h1}</h1>
-        <p role="note" className="mt-6 flex gap-3 rounded-2xl border-2 border-dashed border-clay bg-todo px-4 py-3 font-bold">
-          <Icon name="alert" className="mt-0.5 h-6 w-6 shrink-0 text-clay" />
+        <p role="note" className="mt-6 flex gap-3 rounded-2xl border-2 border-dashed border-error bg-todo px-4 py-3 font-bold">
+          <Icon name="alert" className="mt-0.5 h-6 w-6 shrink-0 text-error" />
           {t.pages.legal.draft}
         </p>
         {doc.sections

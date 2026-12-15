@@ -1,31 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #12303a;
-  --color-ink-soft: #3d5761;
-  --color-atlantic: #0e5e6f;
-  --color-atlantic-dark: #0a4552;
-  --color-foam: #e3efee;
-  --color-sand: #f6efe4;
-  --color-sand-deep: #ecdfcb;
-  --color-shell: #fffdf8;
-  --color-clay: #b44a24;
-  --color-clay-dark: #923a1a;
-  --color-argan: #5e6b3a;
+  /* Colours taken from the HAYFA CARS logo: sky blue #009BE0, navy #001828, silver-white.
+     Every text colour below passes WCAG AA contrast on the backgrounds it is used on. */
+  --color-ink: #0a1f33;          /* text, navy from the logo */
+  --color-ink-soft: #3b4f63;     /* secondary text (7.8:1 on the page background) */
+  --color-atlantic: #00669e;     /* links, outlines, icons: darker logo blue (5.7:1) */
+  --color-atlantic-dark: #00203d;/* footer and hover: deep logo navy */
+  --color-foam: #e3f3fc;         /* light blue tint */
+  --color-sand: #f3f6f9;         /* page background: cool silver-white */
+  --color-sand-deep: #dfe7ef;
+  --color-shell: #ffffff;        /* cards */
+  --color-brand: #009be0;        /* logo blue: booking buttons only, with navy text (5.8:1) */
+  --color-brand-hover: #33b1ea;
+  --color-argan: #00669e;        /* small labels and check marks */
   --color-todo: #fff1b8;
-  --color-error: #a3261b;
+  --color-error: #b3261e;
 
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-open-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: var(--font-atkinson), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius-card: 1.25rem;
-  --shadow-soft: 0 1px 2px rgb(18 48 58 / 0.06), 0 8px 24px -12px rgb(18 48 58 / 0.18);
+  --shadow-soft: 0 1px 2px rgb(10 31 51 / 0.06), 0 8px 24px -12px rgb(10 31 51 / 0.2);
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
     @apply bg-sand text-ink font-sans antialiased;
@@ -34,7 +36,8 @@
   }
   h1, h2, h3 {
     @apply font-display text-ink;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1.15;
     text-wrap: balance;
   }
@@ -55,11 +58,11 @@
 @layer components {
   /* The ONLY booking button style. Do not use for anything else. */
   .btn-book {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-clay px-6 font-bold text-white no-underline shadow-soft transition-colors;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 font-bold text-ink no-underline shadow-soft transition-colors;
     min-height: 3rem;
     font-size: 1.0625rem;
   }
-  .btn-book:hover { @apply bg-clay-dark text-white; }
+  .btn-book:hover { @apply bg-brand-hover text-ink; }
 
   /* Secondary actions: WhatsApp, call, more info */
   .btn-quiet {
@@ -104,7 +107,7 @@
 .photo-ph {
   background:
     radial-gradient(120% 80% at 80% 0%, rgb(255 255 255 / 0.55), transparent 60%),
-    linear-gradient(180deg, #bcd9d6 0%, #9cc6c4 45%, #e9dcc4 46%, #dccaa8 100%);
+    linear-gradient(180deg, #cfe9f8 0%, #a9d8f2 45%, #e6ecf2 46%, #d5dee8 100%);
 }
 
 /* Subtle reveal; disabled for reduced motion */

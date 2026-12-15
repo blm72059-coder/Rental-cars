@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Fraunces, Atkinson_Hyperlegible } from "next/font/google";
+import { Open_Sans, Atkinson_Hyperlegible } from "next/font/google";
 import "../globals.css";
 import { isLocale, locales } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 import { siteName } from "@/lib/format";
 import { consentDefaultScript } from "@/components/tracking/Consent";
 
-const fraunces = Fraunces({
+// Headings: Open Sans, close to the lettering of the HAYFA CARS logo.
+const openSans = Open_Sans({
   subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-fraunces",
+  weight: ["700"],
+  variable: "--font-open-sans",
   display: "swap",
 });
 const atkinson = Atkinson_Hyperlegible({
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6efe4",
+  themeColor: "#f3f6f9",
   width: "device-width",
   initialScale: 1,
 };
@@ -43,7 +44,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} className={`${fraunces.variable} ${atkinson.variable}`}>
+    <html lang={lang} className={`${openSans.variable} ${atkinson.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
       </head>

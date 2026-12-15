@@ -25,7 +25,7 @@ export function Logo({ lang, full = false }: { lang: Locale; full?: boolean }) {
       {full ? (
         <Image src="/brand/logo-full.png" alt={name} width={152} height={100} className="h-[100px] w-auto" />
       ) : (
-        <Image src="/brand/logo-header.png" alt={name} width={108} height={48} loading="eager" className="h-12 w-auto md:h-14" />
+        <Image src="/brand/logo-header.png" alt={name} width={126} height={56} loading="eager" className="h-14 w-auto" />
       )}
     </Link>
   );
@@ -36,7 +36,7 @@ export function Header({ lang, t, path, code }: { lang: Locale; t: Dict; path: s
   const items = navItems(lang, t);
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-sand/95 backdrop-blur supports-[backdrop-filter]:bg-sand/80">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 md:h-18 md:px-6">
+      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-3 px-4 md:h-20 md:px-6">
         <Logo lang={lang} />
         <nav aria-label={t.common.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-1">

@@ -208,6 +208,16 @@ Run it again if you change the logo.
 
 ---
 
+## Colours and fonts
+
+The colours come from the HAYFA CARS logo and are set in one place, `app/globals.css` (the `@theme` block):
+navy `#0a1f33` for text, logo blue `#009be0` for booking buttons only (with navy text), darker blue
+`#00669e` for links and outlines, and a silver-white page background. Each text colour passes the
+WCAG AA contrast check. Headings use Open Sans (close to the logo lettering); body text uses
+Atkinson Hyperlegible, designed for easy reading.
+
+---
+
 ## 6. Put it online with Vercel
 
 1. Push this project to GitHub (already done: `blm72059-coder/rental-cars`).

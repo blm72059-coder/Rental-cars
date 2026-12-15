@@ -610,7 +610,7 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
       </div>
 
       {/* Summary on desktop */}
-      <aside className="hidden lg:sticky lg:top-24 lg:block">{summary}</aside>
+      <aside className="hidden lg:sticky lg:top-28 lg:block">{summary}</aside>
 
       {/* Bottom bar on phones: total always visible */}
       <div

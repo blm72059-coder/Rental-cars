@@ -49,7 +49,7 @@ export default async function Home({ params }: Props) {
 
       {/* 1. Headline + search */}
       <section className="relative overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#f3b25a]/25 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/20 blur-3xl" />
         <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-6 pt-8 md:px-6 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12">
           <div>
             <p className="eyebrow">{t.home.eyebrow}</p>

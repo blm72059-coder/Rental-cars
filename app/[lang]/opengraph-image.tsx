@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { business } from "@/data/business";
 import { getDict, isLocale, locales } from "@/lib/i18n";
@@ -14,16 +16,18 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const t = getDict(isLocale(lang) ? lang : "en");
+  const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), "public/brand/logo-full.png"))).toString("base64")}`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f6efe4", padding: 72, position: "relative" }}>
-        <div style={{ position: "absolute", right: -120, top: -120, width: 520, height: 520, borderRadius: 520, background: "#0e5e6f", display: "flex" }} />
-        <div style={{ position: "absolute", right: 120, top: 90, width: 120, height: 120, borderRadius: 120, background: "#f3b25a", display: "flex" }} />
-        <div style={{ fontSize: 34, color: "#5e6b3a", fontWeight: 700, letterSpacing: 4, display: "flex" }}>AGADIR · TAGHAZOUT · TAMRAGHT</div>
-        <div style={{ fontSize: 76, color: "#12303a", fontWeight: 700, lineHeight: 1.1, maxWidth: 760, display: "flex" }}>{t.home.h1}</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f3f6f9", padding: 72, position: "relative" }}>
+        <div style={{ position: "absolute", right: -140, top: -140, width: 560, height: 560, borderRadius: 560, background: "#e3f3fc", display: "flex" }} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logo} width={300} height={196} style={{ position: "absolute", right: 72, top: 64 }} alt="" />
+        <div style={{ fontSize: 34, color: "#00669e", fontWeight: 700, letterSpacing: 4, display: "flex" }}>AGADIR · TAGHAZOUT · TAMRAGHT</div>
+        <div style={{ fontSize: 76, color: "#0a1f33", fontWeight: 700, lineHeight: 1.1, maxWidth: 680, display: "flex" }}>{t.home.h1}</div>
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <div style={{ background: "#b44a24", color: "#fff", fontSize: 34, fontWeight: 700, padding: "16px 36px", borderRadius: 60, display: "flex" }}>{t.common.requestBooking}</div>
-          <div style={{ fontSize: 34, color: "#12303a", display: "flex" }}>{business.name ?? ""}</div>
+          <div style={{ background: "#009be0", color: "#0a1f33", fontSize: 34, fontWeight: 700, padding: "16px 36px", borderRadius: 60, display: "flex" }}>{t.common.requestBooking}</div>
+          <div style={{ fontSize: 34, color: "#0a1f33", display: "flex" }}>{business.name ?? ""}</div>
         </div>
       </div>
     ),
