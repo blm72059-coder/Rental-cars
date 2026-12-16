@@ -151,6 +151,7 @@ export function bookingText(input: BookingInput, q: Quote, t: BookT, ref?: strin
     `${w.total}: ${m(q.total)}`,
     q.deposit === 0 ? t.pages.book.noDeposit : `${w.deposit}: ${m(q.deposit)}`,
     input.name.trim() ? `${w.name}: ${input.name.trim()}` : null,
+    input.phone.trim() ? `${w.phone}: ${input.phone.trim()}` : null,
     input.email.trim() ? `${w.email}: ${input.email.trim()}` : null,
     input.flight.trim() ? `${w.flight}: ${input.flight.trim().toUpperCase()}` : null,
     input.message.trim() ? `${w.message}: ${input.message.trim()}` : null,

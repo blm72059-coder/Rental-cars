@@ -73,6 +73,9 @@ const STEP_FIELDS: Record<Step, Field[]> = {
   3: ["name", "phone", "email", "flight"],
 };
 
+
+// Email sending is off until NEXT_PUBLIC_EMAIL_BOOKING=1 is set (see README, section 4).
+const EMAIL_BOOKING = process.env.NEXT_PUBLIC_EMAIL_BOOKING === "1";
 export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
   const b = t.pages.book;
   const id = useId();
@@ -83,6 +86,7 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
   const [formError, setFormError] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [ref, setRef] = useState<string | null>(null);
+  const [waOpened, setWaOpened] = useState(false);
   const [minDate, setMinDate] = useState<string | undefined>();
   const startedAt = useRef<number>(0);
   const honeypot = useRef<HTMLInputElement>(null);
@@ -157,7 +161,8 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
   function check(upTo: Step, opts: { forWhatsapp?: boolean } = {}): boolean {
     const all = validateBooking(input, { minPickup: minPickup(), placeIds, returnPlaceIds, carSlugs, minDays, step: upTo });
     if (opts.forWhatsapp) {
-      delete all.phone; // they are writing from their phone
+      // Optional on WhatsApp, but checked when filled in.
+      if (!input.phone.trim()) delete all.phone;
       if (!input.email.trim()) delete all.email;
     }
     setErrors(all);
@@ -223,6 +228,15 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
       return;
     }
     track("submit_booking", { page: input.src || "BOOK", car: input.car, total_price: q.total, currency: business.currency, method: "whatsapp" });
+    setWaOpened(true);
+  }
+
+  // Pressing Enter on step 3 when email is off: open WhatsApp instead.
+  function sendWhatsapp() {
+    if (!check(3, { forWhatsapp: true })) return;
+    track("submit_booking", { page: input.src || "BOOK", car: input.car, total_price: q.total, currency: business.currency, method: "whatsapp" });
+    setWaOpened(true);
+    window.open(waHref, "_blank", "noopener");
   }
 
   // ── Small render helpers ─────────────────────────────
@@ -319,7 +333,8 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
           onSubmit={(e) => {
             e.preventDefault();
             if (step < 3) next();
-            else void send();
+            else if (EMAIL_BOOKING) void send();
+            else sendWhatsapp();
           }}
           className="card p-5 md:p-7"
           aria-labelledby={`${id}-step-title`}
@@ -575,15 +590,31 @@ export function BookingForm({ lang, t, common, privacyHref, homeHref }: Props) {
               <Turnstile />
 
               <div>
-                <p className="font-bold">{b.choiceIntro}</p>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <button type="submit" disabled={status === "sending"} className="btn-book w-full cursor-pointer disabled:opacity-70">
-                    {status === "sending" ? b.sending : b.send}
-                  </button>
-                  <a href={waHref} target="_blank" rel="noopener" onClick={onWhatsapp} data-track="whatsapp" className="btn-quiet w-full">
-                    <Icon name="whatsapp" /> {b.orWhatsapp}
-                  </a>
-                </div>
+                {EMAIL_BOOKING ? (
+                  <>
+                    <p className="font-bold">{b.choiceIntro}</p>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      <button type="submit" disabled={status === "sending"} className="btn-book w-full cursor-pointer disabled:opacity-70">
+                        {status === "sending" ? b.sending : b.send}
+                      </button>
+                      <a href={waHref} target="_blank" rel="noopener" onClick={onWhatsapp} data-track="whatsapp" className="btn-quiet w-full">
+                        <Icon name="whatsapp" /> {b.orWhatsapp}
+                      </a>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p>{b.waIntro}</p>
+                    <a href={waHref} target="_blank" rel="noopener" onClick={onWhatsapp} data-track="whatsapp" className="btn-book mt-3 w-full">
+                      <Icon name="whatsapp" /> {b.sendWhatsapp}
+                    </a>
+                  </>
+                )}
+                {waOpened && (
+                  <p role="status" className="mt-4 rounded-xl bg-foam p-4 font-bold">
+                    {b.waOpened}
+                  </p>
+                )}
                 <p className="mt-4 text-[0.95rem] text-ink-soft">
                   {b.privacy} <Link href={privacyHref}>{b.privacyLink}</Link>
                 </p>

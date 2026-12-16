@@ -136,12 +136,25 @@ Copy `.env.example` to `.env.local` for local tests. On Vercel, add them in
 | Name | Required | What it is |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Yes | Your website address, for example `https://www.atlascars.ma` |
-| `RESEND_API_KEY` | Yes | Key from Resend, to email booking requests to you |
-| `BOOKING_EMAIL_TO` | Yes | Your email address (several: separate with commas) |
+| `NEXT_PUBLIC_EMAIL_BOOKING` | No | Set to `1` to turn on the "Send request" email button. Empty = WhatsApp only |
+| `RESEND_API_KEY` | Only with email | Key from Resend, to email booking requests to you |
+| `BOOKING_EMAIL_TO` | Only with email | Your email address (several: separate with commas) |
 | `BOOKING_EMAIL_FROM` | No | Sender address after you verify your domain in Resend |
 | `CALLMEBOT_PHONE`, `CALLMEBOT_API_KEY` | No | Free WhatsApp alert on your phone for each request |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | No | Free extra anti-spam check from Cloudflare |
 | `NEXT_PUBLIC_GTM_ID` | No | Google Tag Manager ID, for example `GTM-XXXXXXX` |
+
+### How booking requests reach you
+
+**Now: WhatsApp only.** On the last step of `/book`, the customer presses
+**Send my request on WhatsApp**. WhatsApp opens with the whole booking already written:
+car, dates, places, extras, total, deposit, name, phone, email, flight and message,
+plus the page code, for example `(TGZ)`. The customer only presses **Send**.
+A website cannot press Send for the customer: that needs WhatsApp's paid Business API.
+
+**Later: turn on email as well.** Set up Resend (below), add `NEXT_PUBLIC_EMAIL_BOOKING=1`
+in Vercel, then redeploy. The form then shows two buttons: **Send request** (email) and
+**Continue on WhatsApp**.
 
 ### Email with Resend (free)
 1. Create a free account at https://resend.com (3,000 emails a month, 100 a day).

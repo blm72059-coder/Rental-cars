@@ -18,7 +18,9 @@ export const pageCodes = {
 export type PageCode = (typeof pageCodes)[keyof typeof pageCodes];
 
 export function whatsappUrl(text: string, code: PageCode | string): string {
-  const body = `${text.trim()} (${code})`;
+  const t = text.trim();
+  // Short messages keep the code on the same line; full bookings get it on its own line.
+  const body = t.includes("\n") ? `${t}\n(${code})` : `${t} (${code})`;
   const number = business.whatsapp?.replace(/\D/g, "");
   const base = number ? `https://wa.me/${number}` : "https://wa.me/";
   return `${base}?text=${encodeURIComponent(body)}`;
